@@ -74,7 +74,7 @@ p{margin:0 0 1rem}
 .header.scrolled{box-shadow:0 8px 24px rgba(7,29,73,.08)}
 .header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy)}
-.brand img{width:50px;height:58px;object-fit:contain}
+.brand img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#fff}
 .brand b{display:block;font:700 1.35rem/1 var(--serif);letter-spacing:.04em}
 .brand small{display:block;font:600 .66rem var(--sans);letter-spacing:.2em;color:var(--gold-d);margin-top:5px}
 .nav{display:none;align-items:center;gap:2px}
@@ -117,7 +117,8 @@ p{margin:0 0 1rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .seal{display:none;justify-self:end;text-align:center}
 .seal .ring{width:200px;height:200px;border-radius:50%;border:1px solid rgba(214,173,69,.7);display:grid;place-items:center;background:rgba(7,29,73,.55);box-shadow:0 0 0 10px rgba(7,29,73,.35)}
-.seal img{width:120px;height:140px;object-fit:contain}
+.seal img{width:136px;height:136px;object-fit:contain}
+.seal .ring:has(img[src$=".jpg"]),.seal .ring:has(img[src$=".png"]){background:#fff}
 .seal em{display:block;margin-top:14px;font:italic 500 1.25rem var(--serif);color:var(--gold)}
 .hero-note{position:absolute;right:20px;bottom:16px;z-index:2;font-size:.75rem;color:#A8B5D2}
 .facts{background:var(--white);border-bottom:1px solid var(--line)}

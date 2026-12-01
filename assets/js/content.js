@@ -11,7 +11,7 @@ window.SITE = {
   motto: "Credo ut intelligam",
   mottoMeaning: "I believe that I may understand.",
   // Official emblem: put the file in /images and set the path, e.g. "images/emblem.png"
-  emblem: "",
+  emblem: "images/emblem.jpg",
   address: "Stand 84, Makgophong Section, Ga-Marishane, Sekhukhune, Limpopo, 1064",
   postal: "P.O. Box 61, Marishane, 1064",
   phone: "013 219 0004",

@@ -22,8 +22,8 @@ NAV = [("index.html", "Home"), ("about.html", "About Us"), ("academics.html", "A
 PARENT = {"history.html": "about.html", "vision.html": "about.html", "facilities.html": "about.html",
           "article.html": "news.html", "gallery.html": "school-life.html"}
 
-def emblem(cls="emblem", w=50, h=58):
-    return f'<img class="{cls}" src="assets/img/emblem-placeholder.svg" alt="{NAME} emblem" width="{w}" height="{h}">'
+def emblem(cls="emblem", w=56, h=56):
+    return f'<img class="{cls}" src="images/emblem.jpg" alt="{NAME} emblem" width="{w}" height="{h}">'
 
 def brand():
     return f'<a class="brand" href="index.html" aria-label="{NAME}, home">{emblem()}<span><b>BOPEDI BAPEDI</b><small>TECHNICAL HIGH SCHOOL</small></span></a>'
@@ -45,9 +45,10 @@ def head(slug, title, desc):
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/images/og-image.jpg">
+<meta property="og:image" content="{DOMAIN}/images/emblem.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/emblem-placeholder.svg" type="image/svg+xml">
+<link rel="icon" href="images/emblem.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="images/emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,7 +118,7 @@ f'''
       <p>Welcome to Bopedi Bapedi Technical High School, where education, discipline and technical skills empower learners to become confident contributors to society.</p>
       <div class="actions"><a class="btn btn-gold" href="about.html">Explore our school</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
     </div>
-    <div class="seal"><div class="ring">{emblem(w=120,h=140)}</div><em>Credo ut intelligam</em></div>
+    <div class="seal"><div class="ring">{emblem(w=136,h=136)}</div><em>Credo ut intelligam</em></div>
   </div>
 </section>
 <section class="facts" aria-label="School at a glance"><ul class="wrap">
