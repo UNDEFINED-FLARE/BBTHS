@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Emblem placeholder: replace with the official Bopedi Bapedi emblem">
+  <!-- PLACEHOLDER ONLY. Replace this file with the official school emblem (images/emblem.png) and set SITE.emblem in assets/js/content.js -->
+  <path d="M60 4 112 18v46c0 36-24 58-52 72C32 122 8 100 8 64V18z" fill="#071D49" stroke="#D6AD45" stroke-width="3"/>
+  <path d="M60 14 102 25v39c0 30-19 48-42 60-23-12-42-30-42-60V25z" fill="none" stroke="#D6AD45" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+  <text x="60" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#D6AD45">BB</text>
+  <text x="60" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5" fill="#ffffff" opacity=".8">EMBLEM</text>
+</svg>
