@@ -159,62 +159,36 @@ f'''
     <div class="actions"><a class="btn btn-gold" href="about.html">View our school</a><a class="btn btn-light" href="admissions.html">Admissions</a><a class="call" href="tel:{PHONE_INTL}">Call {PHONE}</a></div>
   </div>
 </section>
-<div class="band-gold" aria-hidden="true"></div>
-
-<section class="band"><div class="wrap">
-  <div class="intro rv"><div><p class="label">Explore Bopedi Bapedi</p><h2>A public technical school serving Ga-Marishane.</h2></div>
-  <p class="lede">From Grade 8 through to matric, learners build strong foundations in mathematics, science and technology alongside commerce and the humanities.</p></div>
-  <div class="points">
-    <div class="point rv"><span class="n">01</span><div><h3>Technical focus</h3><p>Mathematics, Physical Sciences and Technology at the centre of learning.</p></div></div>
-    <div class="point rv"><span class="n">02</span><div><h3>Grades 8 to 12</h3><p>Senior Phase foundations, then a subject stream towards the NSC.</p></div></div>
-    <div class="point rv"><span class="n">03</span><div><h3>School spirit</h3><p>Majorettes, parades, competitions and a proud BB identity.</p></div></div>
-    <div class="point rv"><span class="n">04</span><div><h3>Community school</h3><p>Rooted in Ga-Marishane and the wider Sekhukhune district.</p></div></div>
-  </div>
-</div></section>
-
-<section class="band grey"><div class="wrap">
-  <div class="intro rv"><div><p class="label">Find your way</p><h2>Everything parents and learners need.</h2></div></div>
-  <div class="cards four">
-    {pcard("about.html", "about", "About", "Our school", "Who we are, our motto and school information.")}
-    {pcard("academics.html", "prog-science", "Academics", "Subjects", "Subject areas and what learners study.")}
-    {pcard("admissions.html", "admissions", "Admissions", "Apply to join", "The application process and enquiries.")}
-    {pcard("school-life.html", "life-sport", "School life", "Beyond the classroom", "Majorettes, events and achievements.")}
-  </div>
-</div></section>
 
 <section class="band"><div class="wrap split">
   <div class="rv"><div class="main-photo" data-photo="welcome"></div></div>
   <div class="rv">
     <p class="label">Welcome</p>
     <h2>Welcome to Bopedi Bapedi Technical High School</h2>
-    <p>Bopedi Bapedi serves learners and families of Ga-Marishane and the wider Sekhukhune community. The school takes its name from Bopedi, the traditional homeland of the Bapedi people.</p>
-    <div class="motto-line"><b>Credo ut intelligam</b><span>Our motto: “I believe that I may understand.”</span></div>
+    <p>A public technical high school serving Ga-Marishane and the wider Sekhukhune community, from Grade 8 through to matric. Our motto is <b>Credo ut intelligam</b>: “I believe that I may understand.”</p>
+    <ul class="mini">
+      <li><b>Technical focus</b><span>Maths, science &amp; technology</span></li>
+      <li><b>Grades 8–12</b><span>Senior &amp; FET phases</span></li>
+      <li><b>School spirit</b><span>Majorettes &amp; competitions</span></li>
+      <li><b>Community</b><span>Rooted in Sekhukhune</span></li>
+    </ul>
     <a class="btn" href="about.html">Read more</a>
   </div>
 </div></section>
 
-<section class="facts-strip" aria-label="School at a glance"><ul class="wrap">
-  <li><b>Grades 8–12</b><span>Senior and FET phases</span></li>
-  <li><b>Public school</b><span>Technical high school</span></li>
-  <li><b>Sekhukhune</b><span>Makhuduthamaga, Limpopo</span></li>
-  <li><b>EMIS 924640064</b><span>Department of Education</span></li>
-</ul></section>
-
-<section class="band"><div class="wrap">
-  <div class="intro rv"><div><p class="label">Gallery</p><h2>Life at BB</h2></div><p style="justify-self:start"><a class="link" href="gallery.html">View all photos</a></p></div>
-  <div class="mosaic rv" data-gallery="8"></div>
-</div></section>
-
 <section class="band grey"><div class="wrap">
-  <div class="intro rv"><div><p class="label">Notice board</p><h2>News &amp; announcements</h2></div><p style="justify-self:start"><a class="link" href="news.html">All news</a></p></div>
-  <div id="news-home"></div>
+  <div class="intro rv"><div><p class="label">Find your way</p><h2>Explore Bopedi Bapedi</h2></div></div>
+  <div class="cards four compact">
+    {pcard("about.html", "about", "About", "Our school", "Who we are, our motto and school information.")}
+    {pcard("academics.html", "prog-science", "Academics", "Subjects", "Subject areas and what learners study.")}
+    {pcard("admissions.html", "admissions", "Admissions", "Apply to join", "The application process and enquiries.")}
+    {pcard("gallery.html", "life-sport", "Gallery", "School life", "Majorettes, events and achievements.")}
+  </div>
 </div></section>
 
-<section class="cta"><div data-photo="cta"></div><div class="wrap rv">
-  <p class="label">Admissions</p>
-  <h2>Interested in a place at Bopedi Bapedi?</h2>
-  <p>Contact the school office to find out when applications open for Grade 8 and Grade 10.</p>
-  <div class="row"><a class="btn" href="admissions.html">Admissions information</a><a class="btn btn-light" href="tel:{PHONE_INTL}">Call the school</a></div>
+<section class="band"><div class="wrap duo">
+  <div class="rv"><div class="intro"><div><p class="label">Notice board</p><h2>News</h2></div></div><div id="news-home"></div></div>
+  <div class="rv cta-box"><p class="label">Admissions</p><h2>Interested in a place?</h2><p class="muted">Contact the school office to find out when Grade 8 and Grade 10 applications open.</p><div class="row"><a class="btn" href="admissions.html">Admissions information</a><a class="btn btn-line" href="tel:{PHONE_INTL}">Call the school</a></div></div>
 </div></section>''')
 
 # ================================================================ ABOUT
@@ -272,9 +246,7 @@ phero("Academics", "A strong foundation in Grades 8 and 9, then a subject stream
 <section class="band"><div class="wrap"><div id="prog-full"></div>
   <div class="core rv"><b>Compulsory for every learner:</b><ul class="subj" data-core></ul></div>
 </div></section>
-<section class="band grey"><div class="wrap tiles">
-  ''' + ntile("departments.html", "Departments", "How teaching is organised by subject area.") + ntile("admissions.html", "Admissions", "How to apply for a place.") + '''
-</div></section>''')
+''')
 
 # ================================================================ DEPARTMENTS
 write("departments.html", "Departments",
@@ -329,13 +301,6 @@ write("school-life.html", "School Life",
 phero("School Life", "Learning at Bopedi Bapedi goes beyond the classroom.", [(None, "School Life")], ["life-sport", "life-competitions", "life-community"],
   ["Majorettes and parades", "Competitions and achievements", "Community involvement"], cta=False) + '''
 <section class="band"><div class="wrap">
-  <div class="cards three">
-    ''' + pcard("gallery.html", "life-culture", "Culture", "Majorettes &amp; parades", "Our majorette squad and school parades.", "See photos") +
-          pcard("gallery.html", "life-competitions", "Achievements", "Competitions", "Learners who brought home medals.", "See photos") +
-          pcard("gallery.html", "life-community", "Community", "In the community", "Learners speaking on community radio.", "See photos") + '''
-  </div>
-</div></section>
-<section class="band grey"><div class="wrap">
   <div class="intro rv"><div><p class="label">Gallery</p><h2>Photos from the school year</h2></div></div>
   <div class="chips" role="group" aria-label="Filter photos"></div>
   <div class="mosaic" data-gallery></div>
