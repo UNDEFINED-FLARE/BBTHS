@@ -156,7 +156,13 @@ f'''
     <p class="label">Ga-Marishane · Grades&nbsp;8–12</p>
     <h1>Building Knowledge. Developing Skills. Shaping Futures.</h1>
     <p class="sub">Bopedi Bapedi Technical High School prepares learners from Ga-Marishane for further study, technical careers and life beyond school.</p>
-    <div class="actions"><a class="btn btn-gold" href="about.html">View our school</a><a class="btn btn-light" href="admissions.html">Admissions</a><a class="call" href="tel:{PHONE_INTL}">Call {PHONE}</a></div>
+    <div class="actions"><a class="btn btn-gold" href="about.html">View our school <span class="arr">→</span></a><a class="btn btn-light" href="admissions.html">Admissions</a><a class="call" href="tel:{PHONE_INTL}">Call {PHONE}</a></div>
+    <ul class="hero-glass" aria-label="School at a glance">
+      <li><b>Grades 8–12</b><span>Senior &amp; FET phases</span></li>
+      <li><b>Technical</b><span>Maths, science &amp; technology</span></li>
+      <li><b>Sekhukhune</b><span>Ga-Marishane, Limpopo</span></li>
+      <li><b>Credo ut intelligam</b><span>Our motto</span></li>
+    </ul>
   </div>
 </section>
 
