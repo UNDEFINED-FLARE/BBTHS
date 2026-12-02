@@ -79,7 +79,7 @@ def header(slug, loader=False):
     links = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
     mlinks = "".join(f'<a class="m" href="{h}"{cur(h)}>{t}</a>' for h, t in NAV + [("admissions.html", "Admissions")])
     return f'''
-<div class="topbar"><div class="wrap"><div class="tb-l"><a href="tel:{PHONE_INTL}">Tel: {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><span class="tb-r">Ga-Marishane, Sekhukhune, Limpopo</span></div></div>
+<div class="topbar"><div class="wrap"><div class="tb-l"><a href="tel:{PHONE_INTL}">Tel: {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div><span class="tb-r">Credo ut intelligam</span></div></div>
 <header class="nav-shell"><div class="wrap nav-bar">{brand()}
 <nav class="links" aria-label="Main navigation">{links}<a class="btn btn-gold" href="admissions.html"{' aria-current="page"' if active=="admissions.html" else ''}>Admissions</a></nav>
 <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -153,7 +153,7 @@ f'''
 <section class="hero">
   <div class="hero-bg"><div data-photo="hero" data-eager="1"></div></div>
   <div class="wrap">
-    <p class="label">Ga-Marishane · Grades<p class="label">Ga-Marishane · Sekhukhune · Grades 8–12</p>nbsp;8–12</p>
+    <p class="label">Ga-Marishane · Grades&nbsp;8–12</p>
     <h1>Building Knowledge. Developing Skills. Shaping Futures.</h1>
     <p class="sub">Bopedi Bapedi Technical High School prepares learners from Ga-Marishane for further study, technical careers and life beyond school.</p>
     <div class="actions"><a class="btn btn-gold" href="about.html">View our school</a><a class="btn btn-light" href="admissions.html">Admissions</a><a class="call" href="tel:{PHONE_INTL}">Call {PHONE}</a></div>
@@ -214,7 +214,7 @@ f'''
   <p class="label">Admissions</p>
   <h2>Interested in a place at Bopedi Bapedi?</h2>
   <p>Contact the school office to find out when applications open for Grade 8 and Grade 10.</p>
-  <div class="row"><a class="btn btn-gold" href="admissions.html">Admissions information</a><a class="btn btn-light" href="tel:{PHONE_INTL}">Call the school</a></div>
+  <div class="row"><a class="btn" href="admissions.html">Admissions information</a><a class="btn btn-light" href="tel:{PHONE_INTL}">Call the school</a></div>
 </div></section>''')
 
 # ================================================================ ABOUT
