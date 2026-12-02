@@ -11,7 +11,7 @@ window.SITE = {
   motto: "Credo ut intelligam",
   mottoMeaning: "I believe that I may understand.",
   // Official emblem: put the file in /images and set the path, e.g. "images/emblem.png"
-  emblem: "images/emblem.jpg",
+  emblem: "images/emblem.png",
   address: "Stand 84, Makgophong Section, Ga-Marishane, Sekhukhune, Limpopo, 1064",
   postal: "P.O. Box 61, Marishane, 1064",
   phone: "013 219 0004",
@@ -32,10 +32,12 @@ window.SITE = {
 /* Photographs. Leave "" to show a labelled placeholder.
    Use web-optimised JPG/WebP, ~1600px wide for heroes, ~900px for others. */
 window.PHOTOS = {
-  hero: "", welcome: "", cta: "", about: "", admissions: "",
-  "prog-science": "", "prog-commerce": "", "prog-humanities": "",
-  "fac-classrooms": "", "fac-workshops": "", "fac-labs": "", "fac-computers": "", "fac-library": "", "fac-sport": "",
-  "life-sport": "", "life-culture": "", "life-leadership": "", "life-events": "", "life-competitions": "", "life-community": ""
+  hero: "images/learners-flags.jpg", welcome: "images/school-banner.jpg", cta: "images/majorettes-parade.jpg",
+  about: "images/school-gate.jpg", admissions: "images/uniform-blazers.jpg",
+  "prog-science": "images/technical-workshop.jpg", "prog-commerce": "images/classroom-2.jpg", "prog-humanities": "images/classroom-1.jpg",
+  "fac-classrooms": "images/classroom-1.jpg", "fac-workshops": "images/technical-workshop.jpg", "fac-labs": "", "fac-computers": "", "fac-library": "", "fac-sport": "",
+  "life-sport": "images/majorettes-field.jpg", "life-culture": "images/majorettes-parade.jpg", "life-leadership": "images/learners-visitor.jpg",
+  "life-events": "images/class-of-26.jpg", "life-competitions": "images/medal-winners.jpg", "life-community": "images/radio-interview.jpg"
 };
 
 /* Subjects as publicly listed for the school. The school must confirm
@@ -64,8 +66,8 @@ window.DEPARTMENTS = [
 
 /* confirmed:false shows an "awaiting confirmation" label. Remove items the school does not have. */
 window.FACILITIES = [
-  { photo: "fac-classrooms", title: "Classrooms", text: "Teaching spaces for Grades 8 to 12.", confirmed: false },
-  { photo: "fac-workshops", title: "Technical workshops", text: "Practical spaces for Technology learners.", confirmed: false },
+  { photo: "fac-workshops", title: "Technical workshops", text: "Hands-on electronics and soldering practicals.", confirmed: true },
+  { photo: "fac-classrooms", title: "Classrooms", text: "Teaching spaces for Grades 8 to 12.", confirmed: true },
   { photo: "fac-labs", title: "Science laboratory", text: "Practical work for Physical and Life Sciences.", confirmed: false },
   { photo: "fac-computers", title: "Computer facilities", text: "Digital learning and computer skills.", confirmed: false },
   { photo: "fac-library", title: "Library", text: "Reading and study resources.", confirmed: false },
@@ -73,12 +75,12 @@ window.FACILITIES = [
 ];
 
 window.LIFE = [
-  { photo: "life-sport", title: "Sport", text: "Teams, training and inter-school fixtures." },
-  { photo: "life-culture", title: "Culture & heritage", text: "Music, dance and Sepedi heritage." },
+  { photo: "life-sport", title: "Majorettes", text: "Our majorette squad in navy, white and gold." },
+  { photo: "life-culture", title: "Parades & culture", text: "Flying the BB flag at community events." },
   { photo: "life-leadership", title: "Learner leadership", text: "The RCL and learner leaders." },
-  { photo: "life-events", title: "School events", text: "Prize-giving, open days and celebrations." },
-  { photo: "life-competitions", title: "Competitions", text: "Olympiads, expos and contests." },
-  { photo: "life-community", title: "Community", text: "Work with parents and Ga-Marishane." }
+  { photo: "life-events", title: "Class of 2026", text: "Our matrics and their class jackets." },
+  { photo: "life-competitions", title: "Competitions", text: "Learners who brought home medals." },
+  { photo: "life-community", title: "In the community", text: "Learners speaking on community radio." }
 ];
 
 /* Leave value null until the school supplies a VERIFIED figure. */
@@ -106,11 +108,11 @@ window.NEWS = [
     title: "Admissions for the 2027 school year",
     intro: "Information for parents of learners applying for Grade 8 and Grade 10.",
     body: ["This is a sample article that shows how news appears on the website. Replace it with the school's official admissions announcement, including dates and the documents required.",
-           "Parents can contact the school office for enquiries."], photo: "" },
+           "Parents can contact the school office for enquiries."], photo: "images/uniform-blazers.jpg" },
   { id: "examination-timetable", sample: true, date: "", category: "Examinations",
     title: "Examination timetable published",
     intro: "Learners should check the timetable and prepare for the examination period.",
-    body: ["Sample article. Replace with the school's examination notice and attach the timetable under Downloads."], photo: "" },
+    body: ["Sample article. Replace with the school's examination notice and attach the timetable under Downloads."], photo: "images/classroom-2.jpg" },
   { id: "parents-meeting", sample: true, date: "", category: "Events",
     title: "Parents' meeting",
     intro: "All parents and guardians are invited to the school meeting.",
@@ -122,18 +124,23 @@ window.NEWS = [
   { id: "academic-support", sample: true, date: "", category: "Academic",
     title: "Extra classes for Grade 12 learners",
     intro: "Details of academic support for matric learners.",
-    body: ["Sample article. Replace with the school's academic support programme."], photo: "" }
+    body: ["Sample article. Replace with the school's academic support programme."], photo: "images/classroom-1.jpg" }
 ];
 
 /* Gallery. cat: academic | sport | culture | events. Add src when you have photos. */
 window.GALLERY = [
-  { cat: "academic", caption: "Classroom", src: "" },
-  { cat: "academic", caption: "Science practical", src: "" },
-  { cat: "sport", caption: "Soccer", src: "" },
-  { cat: "sport", caption: "Netball", src: "" },
-  { cat: "culture", caption: "Heritage Day", src: "" },
-  { cat: "culture", caption: "Choir", src: "" },
-  { cat: "events", caption: "Prize-giving", src: "" },
-  { cat: "events", caption: "Matric farewell", src: "" },
-  { cat: "academic", caption: "Technology class", src: "" }
+  { cat: "events", caption: "Learners with the school flags", src: "images/learners-flags.jpg" },
+  { cat: "culture", caption: "Majorettes on parade", src: "images/majorettes-parade.jpg" },
+  { cat: "culture", caption: "Majorette squad", src: "images/majorettes-field.jpg" },
+  { cat: "academic", caption: "Technical workshop", src: "images/technical-workshop.jpg" },
+  { cat: "academic", caption: "In the classroom", src: "images/classroom-1.jpg" },
+  { cat: "academic", caption: "Lesson in progress", src: "images/classroom-2.jpg" },
+  { cat: "events", caption: "School pride in the hall", src: "images/school-banner.jpg" },
+  { cat: "events", caption: "Class of 2026", src: "images/class-of-26.jpg" },
+  { cat: "academic", caption: "Medal winners", src: "images/medal-winners.jpg" },
+  { cat: "events", caption: "A visit to the school", src: "images/learners-visitor.jpg" },
+  { cat: "culture", caption: "On community radio", src: "images/radio-interview.jpg" },
+  { cat: "culture", caption: "School uniform", src: "images/uniform-blazers.jpg" },
+  { cat: "events", caption: "Welcome to BB", src: "images/school-gate.jpg" },
+  { cat: "culture", caption: "Smiles at school", src: "images/learner-smile.jpg" }
 ];

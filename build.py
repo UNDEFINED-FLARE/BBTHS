@@ -6,7 +6,7 @@ Run:  python3 build.py
 """
 from pathlib import Path
 
-DOMAIN = "https://www.bopedibapedi.co.za"   # TODO: replace with the real domain once registered
+DOMAIN = "https://bbths.vercel.app"   # TODO: replace with the real domain once registered
 NAME = "Bopedi Bapedi Technical High School"
 PHONE, PHONE_INTL = "013 219 0004", "+27132190004"
 CELL, CELL_INTL = "082 394 9715", "+27823949715"
@@ -23,7 +23,7 @@ PARENT = {"history.html": "about.html", "vision.html": "about.html", "facilities
           "article.html": "news.html", "gallery.html": "school-life.html"}
 
 def emblem(cls="emblem", w=56, h=56):
-    return f'<img class="{cls}" src="images/emblem.jpg" alt="{NAME} emblem" width="{w}" height="{h}">'
+    return f'<img class="{cls}" src="images/emblem.png" alt="{NAME} emblem" width="{w}" height="{h}">'
 
 def brand():
     return f'<a class="brand" href="index.html" aria-label="{NAME}, home">{emblem()}<span><b>BOPEDI BAPEDI</b><small>TECHNICAL HIGH SCHOOL</small></span></a>'
@@ -45,9 +45,9 @@ def head(slug, title, desc):
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{DOMAIN}/images/emblem.jpg">
+<meta property="og:image" content="{DOMAIN}/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="images/emblem.jpg" type="image/jpeg">
+<link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +167,7 @@ f'''
 
 <section class="band"><div class="wrap">
   <div class="shead rv"><div><p class="kicker">School life</p><h2>More than the classroom</h2></div>
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><p class="lede" style="margin:0">Sport, culture, leadership and community. Activities shown are for the school to confirm.</p><div class="sc-ctrl"><button type="button" id="life-prev" aria-label="Previous">←</button><button type="button" id="life-next" aria-label="Next">→</button></div></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><p class="lede" style="margin:0">Majorettes, parades, competitions and community. Life at BB goes well beyond lessons.</p><div class="sc-ctrl"><button type="button" id="life-prev" aria-label="Previous">←</button><button type="button" id="life-next" aria-label="Next">→</button></div></div></div>
   <div class="scroller" id="life" tabindex="0" aria-label="School life"></div>
 </div></section>
 
@@ -341,7 +341,7 @@ phero("School Facilities", "The spaces where learners learn, practise and play. 
 # ---------------------------------------------------------------- SCHOOL LIFE
 write("school-life.html", "School Life",
   "Sport, culture, leadership and community at Bopedi Bapedi Technical High School.",
-phero("School Life", "Learning at Bopedi Bapedi goes beyond the classroom. Activities are listed for the school to confirm.", [(None, "School Life")]) + '''
+phero("School Life", "Learning at Bopedi Bapedi goes beyond the classroom: majorettes, parades, competitions and community.", [(None, "School Life")]) + '''
 <section class="band"><div class="wrap">
   <div class="shead rv"><div><p class="kicker">Beyond the classroom</p><h2>Sport, culture &amp; leadership</h2></div><div class="sc-ctrl" style="justify-self:start"><button type="button" id="life-prev" aria-label="Previous">←</button><button type="button" id="life-next" aria-label="Next">→</button></div></div>
   <div class="scroller" id="life" tabindex="0" aria-label="School life"></div>
@@ -373,7 +373,7 @@ write("gallery.html", "Gallery",
 phero("Gallery", "Moments from the school year. Photographs of learners are published only with permission.", [("school-life.html", "School Life"), (None, "Gallery")]) + '''
 <section class="band"><div class="wrap">
   <div class="chips" id="gal-cats" style="margin-bottom:30px" role="group" aria-label="Filter gallery">
-    <button class="chip" type="button" aria-pressed="true" data-c="all">All</button><button class="chip" type="button" aria-pressed="false" data-c="academic">Academic</button><button class="chip" type="button" aria-pressed="false" data-c="sport">Sport</button><button class="chip" type="button" aria-pressed="false" data-c="culture">Culture</button><button class="chip" type="button" aria-pressed="false" data-c="events">Events</button>
+    <button class="chip" type="button" aria-pressed="true" data-c="all">All</button><button class="chip" type="button" aria-pressed="false" data-c="academic">Academic</button><button class="chip" type="button" aria-pressed="false" data-c="culture">Culture</button><button class="chip" type="button" aria-pressed="false" data-c="events">Events</button>
   </div>
   <div class="gal" id="gallery"></div>
 </div></section>
