@@ -57,6 +57,7 @@ const onScroll = () => shell && shell.classList.toggle('scrolled', scrollY > 24)
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
 const burger = $('#burger'), mnav = $('#mnav');
 function setMenu(open) {
+  if (open && shell) document.documentElement.style.setProperty('--mtop', Math.max(0, shell.getBoundingClientRect().bottom) + 'px');
   document.body.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', open);
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -74,7 +75,7 @@ if (burger && mnav) {
 /* ---------- Programmes ---------- */
 const PR = window.PROGRAMMES || [];
 const subjList = arr => `<ul class="subj">${arr.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
-const progCard = (p, href) => `<a class="card rv" href="${href}">${photoBox(p.photo, p.title)}<span class="tag glass-dark">${esc(p.subjects.length)} subjects</span><div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${subjList(p.subjects)}<span class="link">Learn more</span></div></a>`;
+const progCard = (p, href) => `<a class="card rv" href="${href}">${photoBox(p.photo, p.title)}<div class="body"><span class="kind">Subject area</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${subjList(p.subjects)}<span class="link">Learn more</span></div></a>`;
 $$('[data-programmes]').forEach(el => el.innerHTML = PR.map(p => progCard(p, `academics.html#${esc(p.id)}`)).join(''));
 const progFull = $('#prog-full');
 if (progFull) progFull.innerHTML = PR.map((p, i) => `
@@ -115,7 +116,7 @@ const fmtDate = d => {
 };
 const NEWS = (window.NEWS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const story = (n, cls = '') => `<a class="story ${cls} rv" href="article.html#${esc(n.id)}">${photoBox(n.photo, n.category)}<div><div class="meta"><span class="cat">${esc(n.category)}</span>${n.date ? `<time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>` : ''}</div><h3>${esc(n.title)}</h3><p>${esc(n.intro)}</p><span class="link">Read more</span></div></a>`;
-const emptyNews = () => `<div class="empty-news glass-light rv"><div><h3>News and announcements</h3><p>Official school news will be published here. For the latest updates, follow the school on Facebook or contact the office.</p></div><div class="acts"><a class="btn btn-navy" href="${esc(S.facebook)}" target="_blank" rel="noopener">Follow on Facebook <span class="arr">→</span></a><a class="btn btn-line" href="contact.html">Contact the office</a></div></div>`;
+const emptyNews = () => `<div class="empty-news glass-light rv"><div><h3>News and announcements</h3><p>Official school news will be published here. For the latest updates, follow the school on Facebook or contact the office.</p></div><div class="acts"><a class="btn" href="${esc(S.facebook)}" target="_blank" rel="noopener">Follow on Facebook</a><a class="btn btn-line" href="contact.html">Contact the office</a></div></div>`;
 const newsHome = $('#news-home');
 if (newsHome) {
   if (!NEWS.length) newsHome.innerHTML = emptyNews();
@@ -166,7 +167,7 @@ if (art) {
 const G = window.GALLERY || [], GC = window.GALLERY_CATS || {};
 const lb = $('#lb');
 let cur = 0, pool = [], lastFocus = null;
-const shapes = ['w2 h2', 'h2', '', '', '', 'w2', '', 'w2', '', '', 'h2', '', '', 'w2'];
+const shapes = [''];
 function showLb(i) {
   cur = i; const g = G[i];
   $('#lb-photo').innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}">`;
