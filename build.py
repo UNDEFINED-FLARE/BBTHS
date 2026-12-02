@@ -178,7 +178,7 @@ f'''
       <li><b>School spirit</b><span>Majorettes &amp; competitions</span></li>
       <li><b>Community</b><span>Rooted in Sekhukhune</span></li>
     </ul>
-    <a class="btn" href="about.html">Read more</a>
+    <div class="principal-line"><img src="images/principal-portrait.jpg" alt="" width="52" height="52" loading="lazy"><div><b>M.G. Kgetjepe</b><span>Principal</span></div><a class="btn" href="about.html#principal">Read more</a></div>
   </div>
 </div></section>
 
@@ -214,7 +214,14 @@ phero("About Bopedi Bapedi", "Bopedi Bapedi Technical High School serves learner
     <div><dt>Telephone</dt><dd><a href="tel:{PHONE_INTL}">{PHONE}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
   </dl>
 </div></section>
-<section class="band grey"><div class="wrap tiles">
+<section class="band grey" id="principal"><div class="wrap split">
+  <div class="rv"><div class="main-photo principal-photo" data-photo="principal"></div></div>
+  <div class="rv"><p class="label">Leadership</p><h2>Meet our principal</h2>
+    <div class="principal-line big"><img src="images/principal-portrait.jpg" alt="" width="64" height="64" loading="lazy"><div><b>M.G. Kgetjepe</b><span>Principal, Bopedi Bapedi Technical High School</span></div></div>
+    <p>Principal Kgetjepe leads the school’s management team, working with educators, the School Governing Body and parents to support every learner from Grade 8 to matric.</p>
+    <a class="btn btn-line" href="history.html">History &amp; leadership</a></div>
+</div></section>
+<section class="band"><div class="wrap tiles">
   {ntile("history.html", "History &amp; leadership", "The story of the school and the people who lead it.")}
   {ntile("vision.html", "Vision &amp; mission", "What the school stands for.")}
   {ntile("facilities.html", "Facilities", "Where our learners learn and practise.")}
@@ -224,10 +231,12 @@ phero("About Bopedi Bapedi", "Bopedi Bapedi Technical High School serves learner
 # ================================================================ HISTORY
 write("history.html", "History and Leadership",
   "The history and leadership of Bopedi Bapedi Technical High School.",
-phero("History &amp; Leadership", "Bopedi Bapedi carries the name of Bopedi, the homeland of the Bapedi people, and serves the community of Ga-Marishane.", [("about.html", "About Us"), (None, "History &amp; Leadership")], ["about", "life-events", "welcome"], cta=False) + '''
+phero("History &amp; Leadership", "Bopedi Bapedi carries the name of Bopedi, the homeland of the Bapedi people, and serves the community of Ga-Marishane.", [("about.html", "About Us"), (None, "History &amp; Leadership")], ["page-news", "principal", "about"], cta=False) + '''
 <section class="band"><div class="wrap split" style="align-items:start">
   <div class="rv"><p class="label">Our story</p><h2>School history</h2><span class="pending">The school’s history, founding year and milestones will be published here.</span></div>
-  <div class="rv"><p class="label">Leadership</p><h2>School leadership</h2><p class="muted">The school is led by its principal and management team, with the School Governing Body and the Representative Council of Learners.</p><span class="pending">Leadership profiles and the principal’s message will be published here.</span></div>
+  <div class="rv"><p class="label">Leadership</p><h2>School leadership</h2>
+    <div class="leader card"><div class="photo-wrap" data-photo="principal"></div><div class="body"><span class="kind">Principal</span><h3>M.G. Kgetjepe</h3><p>Leads the school’s management team together with educators, the School Governing Body and the Representative Council of Learners.</p></div></div>
+    <span class="pending" style="margin-top:16px">The principal’s message and other leadership profiles will be published here.</span></div>
 </div></section>''')
 
 # ================================================================ VISION
@@ -304,8 +313,8 @@ phero("Facilities", "The spaces where our learners learn and practise.", [("abou
 # ================================================================ SCHOOL LIFE
 write("school-life.html", "School Life",
   "Culture, majorettes, technical learning, achievements and community at Bopedi Bapedi Technical High School.",
-phero("School Life", "Learning at Bopedi Bapedi goes beyond the classroom.", [(None, "School Life")], ["life-sport", "life-competitions", "life-community"],
-  ["Majorettes and parades", "Competitions and achievements", "Community involvement"], cta=False) + '''
+phero("School Life", "Learning at Bopedi Bapedi goes beyond the classroom.", [(None, "School Life")], ["page-life", "life-culture", "life-sport"],
+  ["Majorettes and parades", "School choir", "Competitions and community"], cta=False) + '''
 <section class="band"><div class="wrap">
   <div class="intro rv"><div><p class="label">Gallery</p><h2>Photos from the school year</h2></div></div>
   <div class="chips" role="group" aria-label="Filter photos"></div>

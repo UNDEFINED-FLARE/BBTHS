@@ -627,3 +627,26 @@ a.card:hover .photo>img,.story:hover .photo>img{transform:scale(1.07)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.mini li{opacity:1!important;transform:none!important}
 }
+
+/* Principal */
+.principal-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.principal-line img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(15,39,71,.18)}
+.principal-line b{display:block;font:700 .98rem var(--head);color:var(--navy)}
+.principal-line span{font-size:.84rem;color:var(--muted)}
+.principal-line .btn{margin-left:auto}
+.principal-line.big{margin:4px 0 18px}
+.principal-line.big img{width:64px;height:64px}
+.principal-photo{aspect-ratio:4/5!important;max-height:560px}
+.principal-photo img{object-position:50% 20%}
+.leader{display:grid;grid-template-columns:150px 1fr}
+.leader .photo-wrap{position:relative;min-height:200px;aspect-ratio:auto!important;width:100%}
+.leader .photo-wrap>img{position:absolute;inset:0;width:100%;height:100%}
+.leader .photo-wrap img{object-position:50% 15%}
+@media (max-width:639px){
+  .principal-line .btn{margin-left:0;flex:1 1 100%}
+  .principal-photo{aspect-ratio:4/3!important}
+  .leader{grid-template-columns:110px 1fr}
+  .leader .photo-wrap{min-height:170px}
+  .leader .body{padding:14px}
+}
+.collage img[src*="principal"]{object-position:50% 22%}

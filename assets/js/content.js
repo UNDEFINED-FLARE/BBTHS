@@ -32,15 +32,16 @@ window.SITE = {
 /* Photographs. Leave "" to show a labelled placeholder.
    Use web-optimised JPG/WebP, ~1600px wide for heroes, ~900px for others. */
 window.PHOTOS = {
+  principal: "images/principal.jpg", "principal-portrait": "images/principal-portrait.jpg",
   "page-about": "images/school-gate.jpg", "page-academics": "images/technical-workshop.jpg", "page-departments": "images/classroom-2.jpg",
-  "page-admissions": "images/uniform-blazers.jpg", "page-life": "images/majorettes-parade.jpg", "page-news": "images/learners-visitor.jpg",
+  "page-admissions": "images/uniform-blazers.jpg", "page-life": "images/drum-major.jpg", "page-news": "images/assembly.jpg",
   "page-contact": "images/school-gate.jpg", "page-gallery": "images/majorettes-field.jpg", "page-facilities": "images/classroom-1.jpg",
   "page-history": "images/school-banner.jpg", "page-vision": "images/learners-flags.jpg",
   hero: "images/learners-flags.jpg", welcome: "images/school-banner.jpg", cta: "images/majorettes-parade.jpg",
   about: "images/school-gate.jpg", admissions: "images/uniform-blazers.jpg",
   "prog-science": "images/technical-workshop.jpg", "prog-commerce": "images/classroom-2.jpg", "prog-humanities": "images/classroom-1.jpg",
   "fac-classrooms": "images/classroom-1.jpg", "fac-workshops": "images/technical-workshop.jpg", "fac-labs": "", "fac-computers": "", "fac-library": "", "fac-sport": "",
-  "life-sport": "images/majorettes-field.jpg", "life-culture": "images/majorettes-parade.jpg", "life-leadership": "images/learners-visitor.jpg",
+  "life-sport": "images/majorettes-grounds.jpg", "life-culture": "images/choir.jpg", "life-leadership": "images/learners-visitor.jpg",
   "life-events": "images/class-of-26.jpg", "life-competitions": "images/medal-winners.jpg", "life-community": "images/radio-interview.jpg"
 };
 
@@ -115,6 +116,10 @@ window.NEWS = [];
 
 /* Gallery. cat: academic | sport | culture | events. Add src when you have photos. */
 window.GALLERY = [
+  { cat: "culture",      caption: "Leading the parade",              src: "images/drum-major.jpg",         alt: "A learner in a navy blazer and hat leading the school majorettes on parade" },
+  { cat: "culture",      caption: "School choir",                    src: "images/choir.jpg",              alt: "Learners in navy blazers with gold trim singing in the school choir" },
+  { cat: "culture",      caption: "Majorettes at school",            src: "images/majorettes-grounds.jpg", alt: "Majorettes in navy and white performing on the school grounds in front of a brick building" },
+  { cat: "events",       caption: "School gathering",                src: "images/assembly.jpg",           alt: "Learners seated in a large marquee tent at a school event" },
   { cat: "events",       caption: "Learners with the school flags",  src: "images/learners-flags.jpg",     alt: "A large group of Bopedi Bapedi learners in uniform standing on red soil, holding white school flags" },
   { cat: "culture",      caption: "Majorettes on parade",            src: "images/majorettes-parade.jpg",  alt: "Majorettes in white and navy uniforms with gold trim marching down a road carrying school flags" },
   { cat: "technical",    caption: "Electronics practical",           src: "images/technical-workshop.jpg", alt: "Learners soldering circuit components at a workshop bench" },
@@ -134,6 +139,12 @@ window.GALLERY_CATS = { culture: "Culture & majorettes", technical: "Technical l
 
 /* Descriptive alt text for photos used across the site */
 window.ALT = {
+  "images/drum-major.jpg": "A learner leading the school majorettes on parade",
+  "images/choir.jpg": "The school choir in navy blazers",
+  "images/majorettes-grounds.jpg": "Majorettes performing on the school grounds",
+  "images/assembly.jpg": "Learners gathered in a marquee at a school event",
+  "images/principal.jpg": "Principal M.G. Kgetjepe addressing a meeting at the school",
+  "images/principal-portrait.jpg": "Portrait of Principal M.G. Kgetjepe",
   "images/learners-flags.jpg": "Bopedi Bapedi learners gathered outdoors with the school flags",
   "images/school-banner.jpg": "Learners holding up the Bopedi Bapedi banner in the school hall",
   "images/school-gate.jpg": "The Bopedi Bapedi school entrance and welcome boards",
