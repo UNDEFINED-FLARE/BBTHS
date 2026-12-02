@@ -650,3 +650,29 @@ a.card:hover .photo>img,.story:hover .photo>img{transform:scale(1.07)}
   .leader .body{padding:14px}
 }
 .collage img[src*="principal"]{object-position:50% 22%}
+
+/* History timeline, careers, alumni band */
+.timeline{list-style:none;margin:6px 0 22px;padding:0 0 0 22px;border-left:2px solid rgba(15,39,71,.15)}
+.timeline li{position:relative;padding:0 0 18px 4px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px #fff}
+.timeline b{display:block;font:700 .98rem var(--head);color:var(--navy)}
+.timeline span{font-size:.95rem;color:var(--muted)}
+.careers{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-b);font-size:.93rem;color:var(--muted)}
+.careers b{color:var(--navy)}
+.alumni-band{padding:0 0 clamp(36px,5vw,60px);position:relative}
+.alumni-inner{display:grid;gap:18px;align-items:center;padding:clamp(22px,3.5vw,36px);border-radius:var(--r-lg);
+  background:linear-gradient(120deg,rgba(15,39,71,.06),rgba(59,111,209,.08));border:1px solid rgba(15,39,71,.08)}
+.alumni-inner h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
+.alumni-inner p{margin:0}
+.alumni-inner .row{display:flex;gap:10px;flex-wrap:wrap}
+@media (min-width:860px){.alumni-inner{grid-template-columns:1fr auto}}
+@media (max-width:480px){.alumni-inner .row .btn{flex:1 1 100%}}
+@media (max-width:639px){
+  #news-home .side{display:none}
+  .story .photo{aspect-ratio:16/8}
+  .story>div:last-child{padding:14px 16px 16px}
+  .story p{margin-bottom:8px;font-size:.93rem}
+  .alumni-band{padding-bottom:28px}
+  .timeline li{padding-bottom:12px}
+}
+#agri-consumer img,.collage img[src*="learner-smile"]{object-position:50% 25%}

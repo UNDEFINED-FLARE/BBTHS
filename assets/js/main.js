@@ -81,7 +81,7 @@ const progFull = $('#prog-full');
 if (progFull) progFull.innerHTML = PR.map((p, i) => `
   <section class="split" id="${esc(p.id)}" style="margin-bottom:clamp(64px,8vw,110px)">
     <div class="rv" style="order:${i % 2 ? 2 : 0}">${photoBox(p.photo, p.title, 'reveal-img').replace('class="photo', 'style="aspect-ratio:4/3;border-radius:20px" class="photo')}</div>
-    <div class="rv"><p class="label">Subject area ${i + 1}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.text)}</p><h4>Subjects</h4>${subjList(p.subjects)}<p class="small muted">Subjects as publicly listed for the school. Stream combinations and entry requirements are available from the school office.</p></div>
+    <div class="rv"><p class="label">Subject area ${i + 1}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.text)}</p><h4>Subjects</h4>${subjList(p.subjects)}${p.careers ? `<p class="careers"><b>Possible pathways:</b> ${esc(p.careers)}</p>` : ''}</div>
   </section>`).join('');
 $$('[data-core]').forEach(el => el.innerHTML = (window.CORE_SUBJECTS || []).map(s => `<li>${esc(s)}</li>`).join(''));
 
@@ -204,6 +204,7 @@ $$('[data-gallery]').forEach(grid => {
 /* ---------- Contact form with validation ---------- */
 const form = $('#contact-form');
 if (form) {
+  if (location.hash === '#alumni') { form.topic.value = 'Alumni'; }
   const status = $('#form-status');
   const rules = {
     name: v => v.trim().length >= 2 || 'Please enter your full name.',

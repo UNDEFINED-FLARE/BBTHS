@@ -32,6 +32,7 @@ window.SITE = {
 /* Photographs. Leave "" to show a labelled placeholder.
    Use web-optimised JPG/WebP, ~1600px wide for heroes, ~900px for others. */
 window.PHOTOS = {
+  "prog-agri": "images/learner-smile.jpg",
   principal: "images/principal.jpg", "principal-portrait": "images/principal-portrait.jpg",
   "page-about": "images/school-gate.jpg", "page-academics": "images/technical-workshop.jpg", "page-departments": "images/classroom-2.jpg",
   "page-admissions": "images/uniform-blazers.jpg", "page-life": "images/drum-major.jpg", "page-news": "images/assembly.jpg",
@@ -48,25 +49,32 @@ window.PHOTOS = {
 /* Subjects as publicly listed for the school. The school must confirm
    the exact streams and combinations before publishing. */
 window.PROGRAMMES = [
-  { id: "science", photo: "prog-science", title: "Science, Mathematics & Technology",
-    text: "For learners heading towards engineering, the sciences and technical careers.",
-    subjects: ["Mathematics", "Physical Sciences", "Technology", "Life Sciences"] },
-  { id: "commerce", photo: "prog-commerce", title: "Commerce",
-    text: "For learners interested in business, finance and entrepreneurship.",
-    subjects: ["Accounting", "Economics", "Management Sciences"] },
-  { id: "humanities", photo: "prog-humanities", title: "Humanities & Tourism",
-    text: "For learners drawn to people, places, history and the tourism industry.",
-    subjects: ["History", "Geography", "Tourism", "Social Sciences"] }
+  { id: "engineering", photo: "prog-science", title: "Engineering & Technology",
+    text: "Hands-on technical subjects that prepare learners for engineering studies, trades and industry.",
+    subjects: ["Mechanical Engineering", "Electrical Engineering", "Civil Technology", "Engineering Graphics and Design"],
+    careers: "Mechanical and electrical engineering, artisan trades, construction, manufacturing and technical drawing." },
+  { id: "technical-sciences", photo: "prog-commerce", title: "Technical Mathematics & Sciences",
+    text: "The mathematics and science foundation behind every technical career.",
+    subjects: ["Technical Mathematics", "Technical Physics"],
+    careers: "Engineering, applied sciences and further technical study at university or TVET college." },
+  { id: "commerce", photo: "prog-humanities", title: "Commerce",
+    text: "Financial skills for business, entrepreneurship and further study.",
+    subjects: ["Accounting"],
+    careers: "Accounting, auditing, finance, commerce and business management." },
+  { id: "agri-consumer", photo: "prog-agri", title: "Agriculture & Consumer Studies",
+    text: "Practical subjects connected to farming, food and everyday economics.",
+    subjects: ["Agricultural Studies", "Consumer Studies"],
+    careers: "Agriculture and agribusiness, food production, hospitality and small-business entrepreneurship." }
 ];
-window.CORE_SUBJECTS = ["English", "Mathematical Literacy", "Life Orientation"];
+window.CORE_SUBJECTS = ["Sepedi Home Language", "English First Additional Language", "Life Orientation"];
 
 window.DEPARTMENTS = [
-  { name: "Mathematics & Physical Sciences", subjects: "Mathematics, Mathematical Literacy, Physical Sciences" },
-  { name: "Technology", subjects: "Technology" },
-  { name: "Life Sciences", subjects: "Life Sciences" },
-  { name: "Commerce", subjects: "Accounting, Economics, Management Sciences" },
-  { name: "Humanities", subjects: "History, Geography, Tourism, Social Sciences" },
-  { name: "Languages & Life Orientation", subjects: "English, Life Orientation" }
+  { name: "Engineering & Technology", subjects: "Mechanical Engineering, Electrical Engineering, Civil Technology, Engineering Graphics and Design" },
+  { name: "Technical Sciences", subjects: "Technical Mathematics, Technical Physics" },
+  { name: "Commerce", subjects: "Accounting" },
+  { name: "Agriculture", subjects: "Agricultural Studies" },
+  { name: "Consumer Sciences", subjects: "Consumer Studies" },
+  { name: "Languages & Life Orientation", subjects: "Sepedi Home Language, English First Additional Language, Life Orientation" }
 ];
 
 /* confirmed:false shows an "awaiting confirmation" label. Remove items the school does not have. */
@@ -112,7 +120,20 @@ window.DOCUMENTS = [
      title: "Admissions for 2027", intro: "One-sentence summary.",
      body: ["Paragraph one.", "Paragraph two."], photo: "images/uniform-blazers.jpg" }
    While this list is empty, the site shows a tidy "follow us on Facebook" panel instead. */
-window.NEWS = [];
+window.NEWS = [
+  { id: "70th-anniversary", date: "2026-10-10", category: "Heritage",
+    title: "Bopedi Bapedi celebrates 70 years",
+    intro: "Alumni, former educators and principals, traditional leaders and community members gathered in Ga-Marishane to mark the school’s 70th anniversary.",
+    body: ["On 10 October 2026, Bopedi Bapedi marked seven decades of education in Ga-Marishane. The celebration brought together former learners, current and former educators, former principals, members of the School Governing Body, traditional leadership, community leaders and government representatives.",
+           "The anniversary was reported by the Middelburg Observer. Former learners who would like to share photographs or memories for the school’s history are invited to contact the school office."],
+    photo: "images/school-banner.jpg" },
+  { id: "anti-drug-campaign-2024", date: "2024-02-28", category: "Community",
+    title: "About 1,000 learners attend anti-drug campaign at Bopedi Bapedi",
+    intro: "The Marishane Youth Hub hosted an anti-drug-abuse campaign for high schools in the community at the Marishane Sports Complex.",
+    body: ["On 28 February 2024, the Marishane Youth Hub held an anti-drug-abuse campaign for all the high schools in the community. Approximately 1,000 learners attended the event at the Marishane Sports Complex, under Bopedi Bapedi Technical High School.",
+           "Speakers, including representatives of the Moroangoato Traditional Council, encouraged learners to stay in school, avoid drugs and support friends affected by substance abuse. The event was reported by IUE Magazine."],
+    photo: "images/school-gate.jpg" }
+];
 
 /* Gallery. cat: academic | sport | culture | events. Add src when you have photos. */
 window.GALLERY = [

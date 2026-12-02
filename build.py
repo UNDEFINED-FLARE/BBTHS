@@ -21,7 +21,7 @@ PARENT = {"history.html": "about.html", "vision.html": "about.html", "facilities
 
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("academics.html", "Academics"),
        ("departments.html", "Departments"), ("school-life.html", "School Life"),
-       ("news.html", "News"), ("gallery.html", "Gallery"), ("contact.html", "Contact")]
+       ("news.html", "News"), ("alumni.html", "Alumni"), ("contact.html", "Contact")]
 
 I = {  # inline icons (stroke, currentColor)
  "grades": '<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.3 2.2 3 5 3s5-1.7 5-3v-4.5"/>',
@@ -95,7 +95,7 @@ def footer():
 <footer class="footer"><div class="wrap">
 <div class="fgrid">
   <div>{brand()}<p class="f-motto">Credo ut intelligam</p><p class="small">“I believe that I may understand.”</p></div>
-  <div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="academics.html">Academics</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="academics.html">Academics</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   <div><h4>The school</h4><ul><li><a href="history.html">History &amp; leadership</a></li><li><a href="vision.html">Vision &amp; mission</a></li><li><a href="departments.html">Departments</a></li><li><a href="facilities.html">Facilities</a></li><li><a href="news.html">News</a></li><li><a href="privacy.html">Privacy notice</a></li></ul></div>
   <div><h4>Contact</h4><ul><li>{ADDRESS}</li><li>P.O. Box 61, Marishane, 1064</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
     <div class="f-btns"><a class="btn btn-gold" href="tel:{PHONE_INTL}">Call {PHONE}</a><a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></div></div>
@@ -155,12 +155,12 @@ f'''
   <div class="wrap">
     <p class="label">Ga-Marishane · Grades&nbsp;8–12</p>
     <h1>Building Knowledge. Developing Skills. Shaping Futures.</h1>
-    <p class="sub">Bopedi Bapedi Technical High School prepares learners from Ga-Marishane for further study, technical careers and life beyond school.</p>
+    <p class="sub">A public technical high school in Ga-Marishane offering engineering, technical sciences, commerce and agriculture, with 70 years of educating the Sekhukhune community.</p>
     <div class="actions"><a class="btn btn-gold" href="about.html">View our school <span class="arr">→</span></a><a class="btn btn-light" href="admissions.html">Admissions</a><a class="call" href="tel:{PHONE_INTL}">Call {PHONE}</a></div>
     <ul class="hero-glass" aria-label="School at a glance">
       <li><b>Grades 8–12</b><span>Senior &amp; FET phases</span></li>
-      <li><b>Technical</b><span>Maths, science &amp; technology</span></li>
-      <li><b>Sekhukhune</b><span>Ga-Marishane, Limpopo</span></li>
+      <li><b>Engineering</b><span>Mechanical, electrical &amp; civil</span></li>
+      <li><b>70 years</b><span>Celebrated in October 2026</span></li>
       <li><b>Credo ut intelligam</b><span>Our motto</span></li>
     </ul>
   </div>
@@ -171,12 +171,12 @@ f'''
   <div class="rv">
     <p class="label">Welcome</p>
     <h2>Welcome to Bopedi Bapedi Technical High School</h2>
-    <p>A public technical high school serving Ga-Marishane and the wider Sekhukhune community, from Grade 8 through to matric. Our motto is <b>Credo ut intelligam</b>: “I believe that I may understand.”</p>
+    <p>For 70 years, Bopedi Bapedi has served learners from Ga-Marishane and the wider Sekhukhune community. Today it is a technical high school preparing learners for engineering, technical and commercial careers. Our motto is <b>Credo ut intelligam</b>: “I believe that I may understand.”</p>
     <ul class="mini">
-      <li><b>Technical focus</b><span>Maths, science &amp; technology</span></li>
-      <li><b>Grades 8–12</b><span>Senior &amp; FET phases</span></li>
-      <li><b>School spirit</b><span>Majorettes &amp; competitions</span></li>
-      <li><b>Community</b><span>Rooted in Sekhukhune</span></li>
+      <li><b>Engineering</b><span>Mechanical, electrical &amp; civil</span></li>
+      <li><b>Technical sciences</b><span>Technical maths &amp; physics</span></li>
+      <li><b>70 years</b><span>Generations of learners</span></li>
+      <li><b>No-fee school</b><span>Public, Grades 8–12</span></li>
     </ul>
     <div class="principal-line"><img src="images/principal-portrait.jpg" alt="" width="52" height="52" loading="lazy"><div><b>M.G. Kgetjepe</b><span>Principal</span></div><a class="btn" href="about.html#principal">Read more</a></div>
   </div>
@@ -186,10 +186,15 @@ f'''
   <div class="intro rv"><div><p class="label">Find your way</p><h2>Explore Bopedi Bapedi</h2></div></div>
   <div class="cards four compact">
     {pcard("about.html", "about", "About", "Our school", "Who we are, our motto and school information.")}
-    {pcard("academics.html", "prog-science", "Academics", "Subjects", "Subject areas and what learners study.")}
+    {pcard("academics.html", "prog-science", "Academics", "Technical subjects", "Engineering, technical sciences, commerce and agriculture.")}
     {pcard("admissions.html", "admissions", "Admissions", "Apply to join", "The application process and enquiries.")}
     {pcard("gallery.html", "life-sport", "Gallery", "School life", "Majorettes, events and achievements.")}
   </div>
+</div></section>
+
+<section class="alumni-band"><div class="wrap alumni-inner rv">
+  <div><p class="label">70 years of Bopedi Bapedi</p><h2>Are you a former learner?</h2><p class="muted">Help us build the school’s history. Share your photographs and memories, and reconnect with the BB family.</p></div>
+  <div class="row"><a class="btn" href="alumni.html">Alumni</a><a class="btn btn-line" href="history.html">Our history</a></div>
 </div></section>
 
 <section class="band"><div class="wrap duo">
@@ -202,13 +207,13 @@ write("about.html", "About Us",
   "About Bopedi Bapedi Technical High School: a public technical high school in Ga-Marishane, Sekhukhune, Limpopo.",
 phero("About Bopedi Bapedi", "Bopedi Bapedi Technical High School serves learners from Grade 8 to Grade 12 in Ga-Marishane, in the Makhuduthamaga Local Municipality of the Sekhukhune District.",
   [(None, "About Us")], ["about", "welcome", "hero"],
-  ["Public technical high school", "Grades 8 to 12", "Mathematics, science and technology focus", "Motto: Credo ut intelligam"]) + f'''
+  ["70 years of education in Ga-Marishane", "Public technical high school, Grades 8–12", "Engineering, technical sciences, commerce and agriculture", "Motto: Credo ut intelligam"]) + f'''
 <section class="band"><div class="wrap split">
   <div class="rv"><p class="label">Our name</p><h2>Rooted in Bopedi</h2>
     <p>Our name honours Bopedi, the traditional land of the Bapedi people between the Olifants and Steelpoort rivers.</p>
     <div class="motto-line"><b>Credo ut intelligam</b><span>“I believe that I may understand.”</span></div></div>
   <dl class="info rv">
-    <div><dt>School</dt><dd>{NAME}</dd></div><div><dt>Grades</dt><dd>8 to 12</dd></div>
+    <div><dt>School</dt><dd>{NAME}</dd></div><div><dt>Formerly</dt><dd>Bopedi Bapedi High School</dd></div><div><dt>Grades</dt><dd>8 to 12</dd></div><div><dt>Type</dt><dd>Public technical school · Quintile 2, no-fee</dd></div><div><dt>District</dt><dd>Sekhukhune South, Limpopo</dd></div>
     <div><dt>EMIS number</dt><dd>924640064</dd></div><div><dt>Physical address</dt><dd>{ADDRESS}</dd></div>
     <div><dt>Postal address</dt><dd>P.O. Box 61, Marishane, 1064</dd></div>
     <div><dt>Telephone</dt><dd><a href="tel:{PHONE_INTL}">{PHONE}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
@@ -233,7 +238,15 @@ write("history.html", "History and Leadership",
   "The history and leadership of Bopedi Bapedi Technical High School.",
 phero("History &amp; Leadership", "Bopedi Bapedi carries the name of Bopedi, the homeland of the Bapedi people, and serves the community of Ga-Marishane.", [("about.html", "About Us"), (None, "History &amp; Leadership")], ["page-news", "principal", "about"], cta=False) + '''
 <section class="band"><div class="wrap split" style="align-items:start">
-  <div class="rv"><p class="label">Our story</p><h2>School history</h2><span class="pending">The school’s history, founding year and milestones will be published here.</span></div>
+  <div class="rv"><p class="label">Our story</p><h2>70 years in Ga-Marishane</h2>
+    <ol class="timeline">
+      <li><b>1956</b><span>The school’s 70th anniversary in 2026 places its founding around 1956. The exact date is being confirmed from school records.</span></li>
+      <li><b>Earlier decades</b><span>Known as Bopedi Bapedi High School, it drew learners from Sekhukhune and from other parts of South Africa.</span></li>
+      <li><b>Today</b><span>Bopedi Bapedi Technical High School, offering engineering, technical sciences, commerce, agriculture and consumer studies.</span></li>
+      <li><b>February 2024</b><span>About 1,000 learners from local high schools attended an anti-drug campaign hosted under the school at the Marishane Sports Complex.</span></li>
+      <li><b>10 October 2026</b><span>70th anniversary, celebrated with alumni, former educators and principals, traditional leaders and the community.</span></li>
+    </ol>
+    <a class="link" href="alumni.html">Share your memories</a></div>
   <div class="rv"><p class="label">Leadership</p><h2>School leadership</h2>
     <div class="leader card"><div class="photo-wrap" data-photo="principal"></div><div class="body"><span class="kind">Principal</span><h3>M.G. Kgetjepe</h3><p>Leads the school’s management team together with educators, the School Governing Body and the Representative Council of Learners.</p></div></div>
     <span class="pending" style="margin-top:16px">The principal’s message and other leadership profiles will be published here.</span></div>
@@ -252,11 +265,11 @@ phero("Vision &amp; Mission", "What the school stands for, and the motto that gu
 # ================================================================ ACADEMICS
 write("academics.html", "Academics",
   "Academic programmes and subjects at Bopedi Bapedi Technical High School, Grades 8 to 12.",
-phero("Academics", "A strong foundation in Grades 8 and 9, then a subject stream towards the National Senior Certificate.", [(None, "Academics")], ["prog-science", "prog-commerce", "prog-humanities"],
-  ["Senior Phase: Grades 8–9", "FET Phase: Grades 10–12 (NSC)", "Science, Commerce and Humanities streams"]) + '''
+phero("Academics", "A technical high school: learners combine engineering and technical sciences with commerce, agriculture and languages on the way to the National Senior Certificate.", [(None, "Academics")], ["prog-science", "prog-commerce", "prog-humanities"],
+  ["Engineering & Technology", "Technical Mathematics & Sciences", "Commerce, Agriculture & Consumer Studies"]) + '''
 <section class="band grey"><div class="wrap phases">
   <div class="phase rv"><div class="n">Grades 8–9</div><h3>Senior Phase</h3><p class="muted">Learners study across all learning areas, including Technology, Economic and Management Sciences and Social Sciences, before choosing a stream for Grade 10.</p></div>
-  <div class="phase rv"><div class="n">Grades 10–12</div><h3>FET Phase</h3><p class="muted">Learners follow a stream of subjects leading to the National Senior Certificate (NSC), preparing them for university, TVET college or the workplace.</p></div>
+  <div class="phase rv"><div class="n">Grades 10–12</div><h3>FET Phase</h3><p class="muted">Learners follow a technical or commercial subject stream leading to the National Senior Certificate (NSC), preparing them for university, TVET college, apprenticeships or the workplace.</p></div>
 </div></section>
 <section class="band"><div class="wrap"><div id="prog-full"></div>
   <div class="core rv"><b>Compulsory for every learner:</b><ul class="subj" data-core></ul></div>
@@ -266,7 +279,7 @@ phero("Academics", "A strong foundation in Grades 8 and 9, then a subject stream
 # ================================================================ DEPARTMENTS
 write("departments.html", "Departments",
   "Subject departments at Bopedi Bapedi Technical High School.",
-phero("Departments", "Teaching at Bopedi Bapedi is organised by subject area. For questions about a subject, contact the school office.", [("academics.html", "Academics"), (None, "Departments")], ["fac-workshops", "fac-classrooms", "prog-commerce"]) + '''
+phero("Departments", "Bopedi Bapedi’s departments bring together engineering, technical sciences, commerce, agriculture, consumer studies and languages.", [("academics.html", "Academics"), (None, "Departments")], ["fac-workshops", "fac-classrooms", "prog-commerce"]) + '''
 <section class="band"><div class="wrap">
   <div class="intro rv"><div><p class="label">Subject areas</p><h2>Our departments</h2></div></div>
   <div class="tiles" id="depts"></div>
@@ -380,6 +393,24 @@ phero("Contact Us", "Parents, learners, alumni and partners are welcome to conta
   </div>
 </div></section>''')
 
+# ================================================================ ALUMNI
+write("alumni.html", "Alumni",
+  "Former learners of Bopedi Bapedi Technical High School: reconnect and help build the school's 70-year history.",
+phero("Alumni", "For 70 years, Bopedi Bapedi has educated generations of learners from Ga-Marishane and beyond. Former learners are part of the BB family.", [(None, "Alumni")], ["life-events", "page-news", "welcome"],
+  ["Reconnect with the school", "Share photographs and memories", "Support current learners"], cta=False) + f'''
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div class="rv"><p class="label">70-year archive</p><h2>Help us tell our story</h2>
+    <p>The school is gathering its history: the founding years, former principals and educators, old photographs and the stories of former learners.</p>
+    <ul class="ticks"><li>Old school photographs and class photos</li><li>Names of former principals and educators</li><li>Your memories of Bopedi Bapedi</li><li>Where your education took you</li></ul>
+    <a class="btn" href="contact.html#alumni">Contact the school</a></div>
+  <div class="rv"><p class="label">Get involved</p><h2>Ways to support</h2>
+    <div class="tiles" style="grid-template-columns:1fr">
+      {ntile("contact.html#alumni", "Share your story", "Tell us your class year and what you do today.")}
+      {ntile("contact.html#alumni", "Mentor learners", "Talk to learners about careers in engineering, trades and business.")}
+      {ntile("contact.html#alumni", "Support the school", "Contribute to resources, equipment or events.")}
+    </div></div>
+</div></section>''')
+
 # ================================================================ PRIVACY
 write("privacy.html", "Privacy Notice",
   "How Bopedi Bapedi Technical High School handles personal information on this website (POPIA).",
@@ -398,7 +429,7 @@ write("404.html", "Page not found",
 '''<section class="band"><div class="wrap nf"><div><b>404</b><h1 style="font-size:clamp(1.8rem,4vw,2.4rem)">Page not found</h1><p class="lede" style="margin-inline:auto">The page may have moved or no longer exists.</p><p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px"><a class="btn" href="index.html">Go to the homepage</a><a class="btn btn-line" href="contact.html">Contact the school</a></p></div></div></section>''')
 
 pages = ["index.html", "about.html", "history.html", "vision.html", "academics.html", "departments.html",
-         "admissions.html", "facilities.html", "school-life.html", "news.html", "gallery.html", "contact.html", "privacy.html"]
+         "admissions.html", "facilities.html", "school-life.html", "news.html", "gallery.html", "alumni.html", "contact.html", "privacy.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{DOMAIN}/{'' if p == 'index.html' else p}</loc></url>\n" for p in pages) + "</urlset>\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nSitemap: {DOMAIN}/sitemap.xml\n")
