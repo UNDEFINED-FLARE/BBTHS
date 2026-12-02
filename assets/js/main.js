@@ -1,33 +1,48 @@
-/* Bopedi Bapedi Technical High School: site behaviour. Content lives in content.js */
+/* Bopedi Bapedi Technical High School: site behaviour. All content lives in content.js */
 {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S = window.SITE || {}, P = window.PHOTOS || {};
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'}) : null;
+const S = window.SITE || {}, P = window.PHOTOS || {}, ALT = window.ALT || {};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'})
+  : null;
+const observe = () => $$('.rv:not(.in),.reveal-img:not(.in)').forEach(el => io && !reduce ? io.observe(el) : el.classList.add('in'));
 
-/* ---------- Photos: real image if supplied, otherwise a labelled placeholder ---------- */
-function photoHTML(keyOrSrc, label, alt) {
-  const src = (P[keyOrSrc] !== undefined ? P[keyOrSrc] : keyOrSrc) || '';
-  if (src && /[./]/.test(src)) return `<img src="${esc(src)}" alt="${esc(alt || label || '')}" loading="lazy" decoding="async">`;
-  return `<span class="phl">${esc(label || 'Photograph')}<span>Photo to be supplied</span></span>`;
+/* ---------- Loader: short emblem reveal, first visit of a session only ---------- */
+const loader = $('.loader');
+if (loader) {
+  let seen = false;
+  try { seen = sessionStorage.getItem('bb-seen') === '1'; sessionStorage.setItem('bb-seen', '1'); } catch {}
+  if (seen || reduce) loader.remove();
+  else {
+    const hide = () => { loader.classList.add('done'); setTimeout(() => loader.remove(), 600); };
+    addEventListener('load', () => setTimeout(hide, 350));
+    setTimeout(hide, 1800); // never hold the page on slow connections
+  }
 }
-function photoBox(keyOrSrc, label, cls = '', alt = '') {
-  const src = (P[keyOrSrc] !== undefined ? P[keyOrSrc] : keyOrSrc) || '';
-  const ph = !(src && /[./]/.test(src));
-  return `<div class="photo${ph ? ' ph' : ''} ${cls}">${photoHTML(keyOrSrc, label, alt)}</div>`;
+
+/* ---------- Photos ---------- */
+const PH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></g></svg>';
+const srcOf = k => (P[k] !== undefined ? P[k] : k) || '';
+function photoBox(key, label = '', cls = '', alt = '') {
+  const src = srcOf(key), ok = src && /[./]/.test(src);
+  return `<div class="photo${ok ? '' : ' ph'} ${cls}">${ok
+    ? `<img src="${esc(src)}" alt="${esc(alt || ALT[src] || label)}" loading="lazy" decoding="async">`
+    : `<span class="phl">${PH_ICON}${esc(label || 'Photograph coming soon')}</span>`}</div>`;
 }
 $$('[data-photo]').forEach(el => {
-  const k = el.dataset.photo, src = P[k] || '';
-  el.classList.add('photo');
-  if (!src) el.classList.add('ph');
-  el.innerHTML = photoHTML(k, el.dataset.label, el.dataset.alt);
+  const k = el.dataset.photo, src = srcOf(k), ok = src && /[./]/.test(src);
+  el.classList.add('photo'); if (!ok) el.classList.add('ph');
+  el.innerHTML = ok
+    ? `<img src="${esc(src)}" alt="${esc(el.dataset.alt ?? ALT[src] ?? '')}" ${el.dataset.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    : `<span class="phl">${PH_ICON}${esc(el.dataset.label || 'Photograph coming soon')}</span>`;
 });
 
-/* ---------- Emblem + site details ---------- */
-if (S.emblem) $$('img.emblem').forEach(i => { i.src = S.emblem; });
+/* ---------- Site details ---------- */
 $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
-if (S.officeHours) $$('[data-hours]').forEach(e => { e.textContent = S.officeHours; e.classList.remove('tbc'); });
+if (S.officeHours) $$('[data-hours]').forEach(e => e.textContent = S.officeHours);
 if (S.whatsapp) {
   const a = document.createElement('a');
   a.className = 'wa'; a.href = 'https://wa.me/' + S.whatsapp; a.target = '_blank'; a.rel = 'noopener';
@@ -36,167 +51,154 @@ if (S.whatsapp) {
   document.body.appendChild(a);
 }
 
-/* ---------- Header + mobile navigation ---------- */
-const header = $('.header');
-addEventListener('scroll', () => header && header.classList.toggle('scrolled', scrollY > 8), {passive: true});
-const mnav = $('#mnav'), burger = $('#burger');
+/* ---------- Floating navigation ---------- */
+const shell = $('.nav-shell');
+const onScroll = () => shell && shell.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+const burger = $('#burger'), mnav = $('#mnav');
 function setMenu(open) {
-  if (!mnav) return;
-  mnav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
   burger.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-  if (open) $('.close', mnav).focus(); else burger.focus({preventScroll: true});
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  mnav.setAttribute('aria-hidden', !open);
+  $$('a.m', mnav).forEach((a, i) => a.style.transitionDelay = open ? (60 + i * 40) + 'ms' : '0ms');
+  if (open) $('a', mnav)?.focus({preventScroll: true});
 }
-burger && burger.addEventListener('click', () => setMenu(true));
-mnav && $('.close', mnav).addEventListener('click', () => setMenu(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && mnav && mnav.classList.contains('open')) setMenu(false); });
+if (burger && mnav) {
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+  addEventListener('resize', () => { if (innerWidth >= 1200) setMenu(false); });
+}
 
-/* ---------- Helpers ---------- */
-const fmtDate = d => {
-  if (!d) return 'Date to be added';
-  const dt = new Date(d + 'T00:00:00');
-  return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-ZA', {day: 'numeric', month: 'long', year: 'numeric'});
-};
-const NEWS = (window.NEWS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-const sampleNote = n => n.sample ? '<p class="sample">Sample article: replace with official school news.</p>' : '';
-const newsCard = n => `<article class="card-n rv"><a href="article.html#${esc(n.id)}">${photoBox(n.photo, n.category + ' photograph')}<div class="meta"><span class="cat">${esc(n.category)}</span><time>${fmtDate(n.date)}</time></div><h3>${esc(n.title)}</h3><p>${esc(n.intro)}</p></a>${sampleNote(n)}</article>`;
-
-/* ---------- Home: programmes ---------- */
+/* ---------- Programmes ---------- */
 const PR = window.PROGRAMMES || [];
 const subjList = arr => `<ul class="subj">${arr.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
-const progHome = $('#prog-home');
-if (progHome && PR.length) {
-  const [f, ...rest] = PR;
-  progHome.innerHTML =
-    `<article class="prog-feature rv">${photoBox(f.photo, f.title)}<div class="txt"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>${subjList(f.subjects)}<a class="link" href="academics.html#${esc(f.id)}">Learn more</a></div></article>` +
-    `<div class="prog-row">${rest.map(p => `<article class="prog rv">${photoBox(p.photo, p.title)}<div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${subjList(p.subjects)}<a class="link" href="academics.html#${esc(p.id)}">Learn more</a></div></article>`).join('')}</div>`;
-}
-
-/* ---------- Academics page ---------- */
+const progCard = (p, href) => `<a class="card rv" href="${href}">${photoBox(p.photo, p.title)}<span class="tag glass-dark">${esc(p.subjects.length)} subjects</span><div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${subjList(p.subjects)}<span class="link">Learn more</span></div></a>`;
+$$('[data-programmes]').forEach(el => el.innerHTML = PR.map(p => progCard(p, `academics.html#${esc(p.id)}`)).join(''));
 const progFull = $('#prog-full');
-if (progFull) progFull.innerHTML = PR.map((p, i) =>
-  `<section class="split ${i % 2 ? 'rev' : ''} rv" id="${esc(p.id)}" style="margin-bottom:clamp(56px,7vw,96px)">
-    ${i % 2 ? '' : photoBox(p.photo, p.title, '', p.title).replace('class="photo', 'style="aspect-ratio:4/3" class="photo')}
-    <div><p class="kicker">Programme ${i + 1}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.text)}</p><h4>Subjects</h4>${subjList(p.subjects)}<p class="small muted">Subjects as publicly listed. <span class="tbc">School to confirm stream combinations and entry requirements.</span></p></div>
-    ${i % 2 ? photoBox(p.photo, p.title, '', p.title).replace('class="photo', 'style="aspect-ratio:4/3" class="photo') : ''}
+if (progFull) progFull.innerHTML = PR.map((p, i) => `
+  <section class="split" id="${esc(p.id)}" style="margin-bottom:clamp(64px,8vw,110px)">
+    <div class="rv" style="order:${i % 2 ? 2 : 0}">${photoBox(p.photo, p.title, 'reveal-img').replace('class="photo', 'style="aspect-ratio:4/3;border-radius:20px" class="photo')}</div>
+    <div class="rv"><p class="label">Subject area ${i + 1}</p><h2>${esc(p.title)}</h2><p class="lede">${esc(p.text)}</p><h4>Subjects</h4>${subjList(p.subjects)}<p class="small muted">Subjects as publicly listed for the school. Stream combinations and entry requirements are available from the school office.</p></div>
   </section>`).join('');
 $$('[data-core]').forEach(el => el.innerHTML = (window.CORE_SUBJECTS || []).map(s => `<li>${esc(s)}</li>`).join(''));
 
-/* ---------- Departments ---------- */
+/* ---------- Departments (subject areas) ---------- */
 const depts = $('#depts');
 if (depts) depts.innerHTML = (window.DEPARTMENTS || []).map(d =>
-  `<div class="row rv"><h3>${esc(d.name)}</h3><p>${esc(d.subjects)}<br><span class="small">Head of Department: <span class="tbc">to be supplied</span></span></p><a class="link" href="contact.html">Enquire</a></div>`).join('');
+  `<a class="ntile rv" href="contact.html"><div><h3>${esc(d.name)}</h3><p>${esc(d.subjects)}</p></div><span class="go" aria-hidden="true">→</span></a>`).join('');
 
-/* ---------- Facilities ---------- */
-const FA = window.FACILITIES || [];
-const tile = (f, i) => `<article class="tile ${i === 0 ? 'feat' : ''} rv">${photoBox(f.photo, f.title)}${f.confirmed ? '' : '<span class="flag">Awaiting confirmation</span>'}<div class="cap"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div></article>`;
-$$('[data-facilities]').forEach(el => el.innerHTML = FA.slice(0, el.dataset.facilities === 'home' ? 5 : FA.length).map(tile).join(''));
+/* ---------- Facilities: only confirmed facilities are shown publicly ---------- */
+const FA = (window.FACILITIES || []).filter(f => f.confirmed);
+$$('[data-facilities]').forEach(el => el.innerHTML = FA.map(f =>
+  `<article class="card rv">${photoBox(f.photo, f.title)}<div class="body"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div></article>`).join(''));
 
-/* ---------- Values ---------- */
-$$('[data-values]').forEach(el => el.innerHTML = (window.VALUES || []).map(v => `<span>${esc(v)}</span>`).join(''));
-
-/* ---------- Home: news ---------- */
-const newsHome = $('#news-home');
-if (newsHome) {
-  if (!NEWS.length) newsHome.innerHTML = '<p class="empty">News will appear here soon.</p>';
-  else {
-    const [f, ...rest] = NEWS;
-    newsHome.innerHTML =
-      `<article class="n-feat rv"><a href="article.html#${esc(f.id)}">${photoBox(f.photo, f.category + ' photograph')}<div class="meta"><span class="cat">${esc(f.category)}</span><time>${fmtDate(f.date)}</time></div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.intro)}</p><span class="link">Read article</span></a>${sampleNote(f)}</article>` +
-      `<ul class="n-list rv">${rest.slice(0, 3).map(n => `<li><a href="article.html#${esc(n.id)}">${photoBox(n.photo, n.category)}<div><div class="meta"><span class="cat">${esc(n.category)}</span><time>${fmtDate(n.date)}</time></div><h3>${esc(n.title)}</h3></div></a></li>`).join('')}</ul>`;
-  }
-}
-
-/* ---------- School life scroller ---------- */
-const life = $('#life');
-if (life) {
-  life.innerHTML = (window.LIFE || []).map(l => `<article>${photoBox(l.photo, l.title)}<h3>${esc(l.title)}</h3><p>${esc(l.text)}</p></article>`).join('');
-  const step = d => life.scrollBy({left: d * (life.firstElementChild?.offsetWidth + 16 || 320), behavior: 'smooth'});
-  $('#life-prev')?.addEventListener('click', () => step(-1));
-  $('#life-next')?.addEventListener('click', () => step(1));
-  life.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-}
-
-/* ---------- Highlights (only verified values are shown) ---------- */
-$$('[data-highlights]').forEach(el => el.innerHTML = (window.HIGHLIGHTS || []).map(h =>
-  `<div><b>${h.value == null ? '—' : esc(h.value)}</b><span>${esc(h.label)}${h.year ? ' · ' + esc(h.year) : ''}</span>${h.value == null ? '<small>Verified figure to be supplied by the school</small>' : ''}</div>`).join(''));
+/* ---------- Values (only if the school has supplied them) ---------- */
+$$('[data-values]').forEach(el => {
+  const v = window.VALUES || [];
+  if (v.length) el.innerHTML = `<ul class="subj">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  else el.closest('[data-values-wrap]')?.remove();
+});
 
 /* ---------- Documents ---------- */
 $$('[data-docs]').forEach(el => el.innerHTML = (window.DOCUMENTS || []).map(d =>
   `<li><div><b>${esc(d.title)}</b><span>${esc(d.note)}</span></div>${d.file
     ? `<a class="dl" href="${esc(d.file)}" download>Download PDF</a>`
-    : `<span class="dl na" title="Not yet uploaded">From school office</span>`}</li>`).join(''));
+    : `<span class="na">Available at the<br>school office</span>`}</li>`).join(''));
 
-/* ---------- News index: search + filter ---------- */
+/* ---------- News ---------- */
+const fmtDate = d => {
+  if (!d) return '';
+  const dt = new Date(d + 'T00:00:00');
+  return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-ZA', {day: 'numeric', month: 'long', year: 'numeric'});
+};
+const NEWS = (window.NEWS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const story = (n, cls = '') => `<a class="story ${cls} rv" href="article.html#${esc(n.id)}">${photoBox(n.photo, n.category)}<div><div class="meta"><span class="cat">${esc(n.category)}</span>${n.date ? `<time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>` : ''}</div><h3>${esc(n.title)}</h3><p>${esc(n.intro)}</p><span class="link">Read more</span></div></a>`;
+const emptyNews = () => `<div class="empty-news glass-light rv"><div><h3>News and announcements</h3><p>Official school news will be published here. For the latest updates, follow the school on Facebook or contact the office.</p></div><div class="acts"><a class="btn btn-navy" href="${esc(S.facebook)}" target="_blank" rel="noopener">Follow on Facebook <span class="arr">→</span></a><a class="btn btn-line" href="contact.html">Contact the office</a></div></div>`;
+const newsHome = $('#news-home');
+if (newsHome) {
+  if (!NEWS.length) newsHome.innerHTML = emptyNews();
+  else { const [f, ...r] = NEWS; newsHome.innerHTML = `<div class="news-mag">${story(f, 'lead')}<div class="side">${r.slice(0, 3).map(n => story(n)).join('')}</div></div>`; }
+}
 const idx = $('#news-index');
 if (idx) {
-  const cats = ['All', ...new Set(NEWS.map(n => n.category))];
-  const chips = $('#news-cats'), q = $('#news-q'), count = $('#news-count');
-  let cat = 'All';
-  chips.innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === 'All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  const draw = () => {
-    const term = q.value.trim().toLowerCase();
-    const list = NEWS.filter(n => (cat === 'All' || n.category === cat) && (!term || (n.title + ' ' + n.intro + ' ' + n.category + ' ' + n.body.join(' ')).toLowerCase().includes(term)));
-    idx.innerHTML = list.length ? list.map(newsCard).join('') : '<p class="empty" style="grid-column:1/-1">No articles match your search.</p>';
-    count.textContent = `${list.length} article${list.length === 1 ? '' : 's'}`;
-    observeAll();
-  };
-  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-  q.addEventListener('input', draw);
-  draw();
+  if (!NEWS.length) { $('#news-tools')?.remove(); idx.outerHTML = emptyNews(); }
+  else {
+    const cats = ['All', ...new Set(NEWS.map(n => n.category))];
+    const chips = $('#news-cats'), q = $('#news-q'), count = $('#news-count');
+    let cat = 'All';
+    chips.innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === 'All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    const draw = () => {
+      const t = q.value.trim().toLowerCase();
+      const list = NEWS.filter(n => (cat === 'All' || n.category === cat) && (!t || [n.title, n.intro, n.category, ...(n.body || [])].join(' ').toLowerCase().includes(t)));
+      idx.innerHTML = list.length ? list.map(n => story(n)).join('') : '<p class="pending" style="grid-column:1/-1">No articles match your search.</p>';
+      count.textContent = `${list.length} article${list.length === 1 ? '' : 's'}`;
+      observe();
+    };
+    chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+    q.addEventListener('input', draw); draw();
+  }
 }
-
-/* ---------- Single article (article.html#id) ---------- */
 const art = $('#article');
 if (art) {
   const render = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const i = NEWS.findIndex(n => n.id === id);
-    const n = NEWS[i];
+    const id = decodeURIComponent(location.hash.slice(1)), i = NEWS.findIndex(n => n.id === id), n = NEWS[i];
     if (!n) {
-      art.innerHTML = `<div class="empty"><h2>Article not found</h2><p>The article may have been moved or removed.</p><a class="btn btn-navy" href="news.html">Back to all news</a></div>`;
       $('#art-title').textContent = 'Article not found';
-      document.title = 'Article not found | Bopedi Bapedi Technical High School';
-      return;
+      art.innerHTML = `<div class="pending" style="text-align:center;padding:40px">This article may have moved or is no longer available.<p style="margin:20px 0 0"><a class="btn btn-navy" href="news.html">Back to news</a></p></div>`;
+      document.title = 'Article not found | Bopedi Bapedi Technical High School'; return;
     }
-    $('#art-title').textContent = n.title;
-    $('#art-crumb').textContent = n.title;
-    $('#art-meta').innerHTML = `<span class="cat" style="color:var(--gold)">${esc(n.category)}</span> · <time>${fmtDate(n.date)}</time>`;
+    $('#art-title').textContent = n.title; $('#art-crumb').textContent = n.title;
+    $('#art-meta').innerHTML = `<span style="color:var(--gold)">${esc(n.category)}</span>${n.date ? ' · ' + fmtDate(n.date) : ''}`;
     document.title = n.title + ' | Bopedi Bapedi Technical High School';
     const prev = NEWS[i + 1], next = NEWS[i - 1];
-    art.innerHTML = photoBox(n.photo, n.category + ' photograph') + `<p class="lede" style="color:var(--ink)">${esc(n.intro)}</p>` + n.body.map(p => `<p>${esc(p)}</p>`).join('') + sampleNote(n) +
-      `<p style="margin-top:30px"><button class="btn btn-line" type="button" id="copy-link">Copy link to this article</button> <span id="copy-msg" class="small muted" role="status"></span></p>` +
+    art.innerHTML = photoBox(n.photo, n.category) + `<p class="lede" style="color:var(--ink)">${esc(n.intro)}</p>` + (n.body || []).map(p => `<p>${esc(p)}</p>`).join('') +
+      `<p style="margin-top:30px"><button class="btn btn-line" type="button" id="copy-link">Copy link</button> <span id="copy-msg" class="small muted" role="status"></span></p>` +
       `<nav class="art-nav" aria-label="More articles">${prev ? `<a href="article.html#${esc(prev.id)}"><small>← Older</small>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="article.html#${esc(next.id)}" style="text-align:right"><small>Newer →</small>${esc(next.title)}</a>` : ''}</nav>`;
-    $('#copy-link').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); $('#copy-msg').textContent = 'Link copied.'; }
-      catch { $('#copy-msg').textContent = location.href; }
-    });
+    $('#copy-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('#copy-msg').textContent = 'Link copied.'; } catch { $('#copy-msg').textContent = location.href; } });
     scrollTo(0, 0);
   };
-  addEventListener('hashchange', render);
-  render();
+  addEventListener('hashchange', render); render();
 }
 
-/* ---------- Gallery + lightbox ---------- */
-const gal = $('#gallery');
-if (gal) {
-  const G = window.GALLERY || [];
-  gal.innerHTML = G.map((g, i) => `<button type="button" data-i="${i}" data-cat="${esc(g.cat)}" aria-label="View ${esc(g.caption)}">${photoBox(g.src, g.caption)}<span class="gc">${esc(g.caption)}</span></button>`).join('');
-  const chips = $('#gal-cats');
-  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('button', gal).forEach(el => el.classList.toggle('hide', b.dataset.c !== 'all' && el.dataset.cat !== b.dataset.c)); });
-  const lb = $('#lb'); let cur = 0, last = null;
-  const vis = () => $$('button:not(.hide)', gal).map(b => +b.dataset.i);
-  const show = i => { cur = i; const g = G[i]; $('#lb-photo').outerHTML = photoBox(g.src, g.caption).replace('class="photo', 'id="lb-photo" class="photo'); $('#lb-cap').textContent = g.caption; };
-  const open = i => { last = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lb-close').focus(); };
-  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; last && last.focus(); };
-  const move = d => { const v = vis(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
-  gal.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i); });
-  $('#lb-close').addEventListener('click', close);
-  $('#lb-prev').addEventListener('click', () => move(-1));
-  $('#lb-next').addEventListener('click', () => move(1));
-  lb.addEventListener('click', e => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+/* ---------- Gallery mosaic + frosted lightbox (home + gallery page) ---------- */
+const G = window.GALLERY || [], GC = window.GALLERY_CATS || {};
+const lb = $('#lb');
+let cur = 0, pool = [], lastFocus = null;
+const shapes = ['w2 h2', 'h2', '', '', '', 'w2', '', 'w2', '', '', 'h2', '', '', 'w2'];
+function showLb(i) {
+  cur = i; const g = G[i];
+  $('#lb-photo').innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}">`;
+  $('#lb-cap').textContent = g.caption;
 }
+function openLb(i, list) {
+  if (!lb) return; pool = list; lastFocus = document.activeElement; showLb(i);
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('.x', lb).focus();
+}
+function closeLb() { if (!lb?.classList.contains('open')) return; lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; lastFocus?.focus(); }
+const stepLb = d => { const p = pool.indexOf(cur); showLb(pool[(p + d + pool.length) % pool.length]); };
+if (lb) {
+  $('.x', lb).addEventListener('click', closeLb);
+  $('#lb-prev').addEventListener('click', () => stepLb(-1));
+  $('#lb-next').addEventListener('click', () => stepLb(1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') stepLb(1); if (e.key === 'ArrowLeft') stepLb(-1);
+    if (e.key === 'Tab') { const f = $$('button', lb); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } } });
+}
+$$('[data-gallery]').forEach(grid => {
+  const limit = +grid.dataset.gallery || G.length;
+  const items = G.map((g, i) => ({...g, i})).slice(0, limit);
+  grid.innerHTML = items.map((g, n) => `<button type="button" class="tile ${shapes[n % shapes.length]}" data-i="${g.i}" data-cat="${esc(g.cat)}" aria-label="View photo: ${esc(g.caption)}">${photoBox(g.src, g.caption, '', g.alt)}<span class="cap"><small>${esc(GC[g.cat] || '')}</small><b>${esc(g.caption)}</b></span></button>`).join('');
+  const visible = () => $$('.tile:not(.hide)', grid).map(b => +b.dataset.i);
+  grid.addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) openLb(+b.dataset.i, visible()); });
+  const chips = grid.previousElementSibling?.classList.contains('chips') ? grid.previousElementSibling : null;
+  if (chips) {
+    const used = [...new Set(items.map(g => g.cat))];
+    chips.innerHTML = `<button class="chip" type="button" aria-pressed="true" data-c="all">All</button>` + used.map(c => `<button class="chip" type="button" aria-pressed="false" data-c="${esc(c)}">${esc(GC[c] || c)}</button>`).join('');
+    chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.tile', grid).forEach(t => t.classList.toggle('hide', b.dataset.c !== 'all' && t.dataset.cat !== b.dataset.c)); });
+  }
+});
 
 /* ---------- Contact form with validation ---------- */
 const form = $('#contact-form');
@@ -211,22 +213,17 @@ if (form) {
   const check = el => {
     const r = rules[el.name]; if (!r) return true;
     const res = r(el.value), f = el.closest('.field');
-    f.classList.toggle('err', res !== true);
-    $('.msg', f).textContent = res === true ? '' : res;
-    el.setAttribute('aria-invalid', res !== true);
-    return res === true;
+    f.classList.toggle('err', res !== true); $('.msg', f).textContent = res === true ? '' : res;
+    el.setAttribute('aria-invalid', res !== true); return res === true;
   };
   $$('input,textarea', form).forEach(el => el.addEventListener('blur', () => check(el)));
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (form.website.value) return; // honeypot
     let ok = $$('input,textarea', form).map(check).every(Boolean);
-    if (!form.email.value.trim() && !form.phone.value.trim()) {
-      const f = form.phone.closest('.field'); f.classList.add('err'); $('.msg', f).textContent = 'Please give a phone number or an email address so the school can reply.'; ok = false;
-    }
-    const consent = form.consent;
-    consent.closest('.check').style.color = consent.checked ? '' : '#B42318';
-    if (!consent.checked) ok = false;
+    if (!form.email.value.trim() && !form.phone.value.trim()) { const f = form.phone.closest('.field'); f.classList.add('err'); $('.msg', f).textContent = 'Please give a phone number or an email address so the school can reply.'; ok = false; }
+    form.consent.closest('.check').style.color = form.consent.checked ? '' : '#B42318';
+    if (!form.consent.checked) ok = false;
     if (!ok) { status.className = 'status show bad'; status.textContent = 'Please correct the highlighted fields.'; $('.err input,.err textarea', form)?.focus(); return; }
     const data = {name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), topic: form.topic.value, message: form.message.value.trim()};
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Sending…';
@@ -235,12 +232,9 @@ if (form) {
         const r = await fetch(S.formEndpoint, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
         if (!r.ok) throw new Error();
         status.className = 'status show'; status.innerHTML = '<b>Thank you.</b> Your message has been sent to the school office.'; form.reset();
-      } catch {
-        status.className = 'status show bad'; status.innerHTML = `Your message could not be sent. Please call ${esc(S.phone)} or email ${esc(S.email)}.`;
-      }
+      } catch { status.className = 'status show bad'; status.innerHTML = `Your message could not be sent. Please call ${esc(S.phone)} or email ${esc(S.email)}.`; }
     } else {
-      const body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nTopic: ${data.topic}\n\n${data.message}`;
-      const href = `mailto:${S.email}?subject=${encodeURIComponent('Website enquiry: ' + data.topic)}&body=${encodeURIComponent(body)}`;
+      const href = `mailto:${S.email}?subject=${encodeURIComponent('Website enquiry: ' + data.topic)}&body=${encodeURIComponent(`Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nTopic: ${data.topic}\n\n${data.message}`)}`;
       status.className = 'status show';
       status.innerHTML = `<b>Your message is ready.</b> It has not been sent yet. <a href="${esc(href)}">Open it in your email app</a> to send it to <b>${esc(S.email)}</b>, or call the school on <b>${esc(S.phone)}</b>.`;
     }
@@ -248,7 +242,5 @@ if (form) {
   });
 }
 
-/* ---------- Reveal on scroll ---------- */
-function observeAll() { $$('.rv:not(.in), .reveal-img:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
-observeAll();
+observe();
 }

@@ -32,6 +32,10 @@ window.SITE = {
 /* Photographs. Leave "" to show a labelled placeholder.
    Use web-optimised JPG/WebP, ~1600px wide for heroes, ~900px for others. */
 window.PHOTOS = {
+  "page-about": "images/school-gate.jpg", "page-academics": "images/technical-workshop.jpg", "page-departments": "images/classroom-2.jpg",
+  "page-admissions": "images/uniform-blazers.jpg", "page-life": "images/majorettes-parade.jpg", "page-news": "images/learners-visitor.jpg",
+  "page-contact": "images/school-gate.jpg", "page-gallery": "images/majorettes-field.jpg", "page-facilities": "images/classroom-1.jpg",
+  "page-history": "images/school-banner.jpg", "page-vision": "images/learners-flags.jpg",
   hero: "images/learners-flags.jpg", welcome: "images/school-banner.jpg", cta: "images/majorettes-parade.jpg",
   about: "images/school-gate.jpg", admissions: "images/uniform-blazers.jpg",
   "prog-science": "images/technical-workshop.jpg", "prog-commerce": "images/classroom-2.jpg", "prog-humanities": "images/classroom-1.jpg",
@@ -91,7 +95,7 @@ window.HIGHLIGHTS = [
   { label: "Year founded", value: null, year: "" }
 ];
 
-window.VALUES = ["Discipline", "Respect", "Excellence", "Integrity", "Community"]; // placeholder: confirm
+window.VALUES = []; // add the school OFFICIAL values here, e.g. ["Discipline", "Respect"]
 
 /* Downloads: put PDFs in /documents and set file, e.g. "documents/application-form.pdf" */
 window.DOCUMENTS = [
@@ -101,46 +105,48 @@ window.DOCUMENTS = [
   { title: "Code of conduct", note: "For learners and parents", file: "" }
 ];
 
-/* NEWS. All items below are SAMPLE PLACEHOLDERS (sample:true). Replace them.
-   Fields: id (url-safe), date (YYYY-MM-DD), category, title, intro, body [paragraphs], photo (path or "") */
-window.NEWS = [
-  { id: "admissions-2027", sample: true, date: "", category: "Announcements",
-    title: "Admissions for the 2027 school year",
-    intro: "Information for parents of learners applying for Grade 8 and Grade 10.",
-    body: ["This is a sample article that shows how news appears on the website. Replace it with the school's official admissions announcement, including dates and the documents required.",
-           "Parents can contact the school office for enquiries."], photo: "images/uniform-blazers.jpg" },
-  { id: "examination-timetable", sample: true, date: "", category: "Examinations",
-    title: "Examination timetable published",
-    intro: "Learners should check the timetable and prepare for the examination period.",
-    body: ["Sample article. Replace with the school's examination notice and attach the timetable under Downloads."], photo: "images/classroom-2.jpg" },
-  { id: "parents-meeting", sample: true, date: "", category: "Events",
-    title: "Parents' meeting",
-    intro: "All parents and guardians are invited to the school meeting.",
-    body: ["Sample article. Replace with the date, time, venue and agenda for the meeting."], photo: "" },
-  { id: "sport-results", sample: true, date: "", category: "Sport",
-    title: "Results from the circuit sports day",
-    intro: "A summary of how our teams performed.",
-    body: ["Sample article. Replace with verified results and photographs, with permission from parents."], photo: "" },
-  { id: "academic-support", sample: true, date: "", category: "Academic",
-    title: "Extra classes for Grade 12 learners",
-    intro: "Details of academic support for matric learners.",
-    body: ["Sample article. Replace with the school's academic support programme."], photo: "images/classroom-1.jpg" }
-];
+/* NEWS: add OFFICIAL school news here. It sorts by date automatically.
+   Example:
+   { id: "admissions-2027", date: "2027-01-15", category: "Announcements",
+     title: "Admissions for 2027", intro: "One-sentence summary.",
+     body: ["Paragraph one.", "Paragraph two."], photo: "images/uniform-blazers.jpg" }
+   While this list is empty, the site shows a tidy "follow us on Facebook" panel instead. */
+window.NEWS = [];
 
 /* Gallery. cat: academic | sport | culture | events. Add src when you have photos. */
 window.GALLERY = [
-  { cat: "events", caption: "Learners with the school flags", src: "images/learners-flags.jpg" },
-  { cat: "culture", caption: "Majorettes on parade", src: "images/majorettes-parade.jpg" },
-  { cat: "culture", caption: "Majorette squad", src: "images/majorettes-field.jpg" },
-  { cat: "academic", caption: "Technical workshop", src: "images/technical-workshop.jpg" },
-  { cat: "academic", caption: "In the classroom", src: "images/classroom-1.jpg" },
-  { cat: "academic", caption: "Lesson in progress", src: "images/classroom-2.jpg" },
-  { cat: "events", caption: "School pride in the hall", src: "images/school-banner.jpg" },
-  { cat: "events", caption: "Class of 2026", src: "images/class-of-26.jpg" },
-  { cat: "academic", caption: "Medal winners", src: "images/medal-winners.jpg" },
-  { cat: "events", caption: "A visit to the school", src: "images/learners-visitor.jpg" },
-  { cat: "culture", caption: "On community radio", src: "images/radio-interview.jpg" },
-  { cat: "culture", caption: "School uniform", src: "images/uniform-blazers.jpg" },
-  { cat: "events", caption: "Welcome to BB", src: "images/school-gate.jpg" },
-  { cat: "culture", caption: "Smiles at school", src: "images/learner-smile.jpg" }
+  { cat: "events",       caption: "Learners with the school flags",  src: "images/learners-flags.jpg",     alt: "A large group of Bopedi Bapedi learners in uniform standing on red soil, holding white school flags" },
+  { cat: "culture",      caption: "Majorettes on parade",            src: "images/majorettes-parade.jpg",  alt: "Majorettes in white and navy uniforms with gold trim marching down a road carrying school flags" },
+  { cat: "technical",    caption: "Electronics practical",           src: "images/technical-workshop.jpg", alt: "Learners soldering circuit components at a workshop bench" },
+  { cat: "achievements", caption: "Medal winners",                   src: "images/medal-winners.jpg",      alt: "Learners wearing medals posing in front of a school building" },
+  { cat: "culture",      caption: "Majorette squad",                 src: "images/majorettes-field.jpg",   alt: "Majorette squad in navy and white with pom-poms marching across a grass field" },
+  { cat: "events",       caption: "School pride in the hall",        src: "images/school-banner.jpg",      alt: "Learners in a hall holding up a large banner with the Bopedi Bapedi emblem" },
+  { cat: "technical",    caption: "In the classroom",                src: "images/classroom-1.jpg",        alt: "Learners working at desks in a bright yellow classroom" },
+  { cat: "community",    caption: "On community radio",              src: "images/radio-interview.jpg",    alt: "A learner in school uniform being interviewed at a community radio outside broadcast" },
+  { cat: "events",       caption: "Class of 2026",                   src: "images/class-of-26.jpg",        alt: "Two matric learners seen from behind wearing white Class of 26 jackets" },
+  { cat: "events",       caption: "A visit to the school",           src: "images/learners-visitor.jpg",   alt: "Learners in navy and gold tracksuits posing with a visitor in the school hall" },
+  { cat: "technical",    caption: "Lesson in progress",              src: "images/classroom-2.jpg",        alt: "Learners reading handouts during a lesson in a classroom" },
+  { cat: "events",       caption: "Welcome to BB",                   src: "images/school-gate.jpg",        alt: "The school entrance with Bopedi Bapedi welcome boards showing the emblem" },
+  { cat: "culture",      caption: "School uniform",                  src: "images/uniform-blazers.jpg",    alt: "Seven learners in navy blazers with the gold school badge" },
+  { cat: "culture",      caption: "Smiles at school",                src: "images/learner-smile.jpg",      alt: "A smiling learner in a navy and gold school beanie and jersey" }
 ];
+window.GALLERY_CATS = { culture: "Culture & majorettes", technical: "Technical learning", events: "School events", achievements: "Achievements", community: "Community" };
+
+/* Descriptive alt text for photos used across the site */
+window.ALT = {
+  "images/learners-flags.jpg": "Bopedi Bapedi learners gathered outdoors with the school flags",
+  "images/school-banner.jpg": "Learners holding up the Bopedi Bapedi banner in the school hall",
+  "images/school-gate.jpg": "The Bopedi Bapedi school entrance and welcome boards",
+  "images/technical-workshop.jpg": "Learners soldering circuits during a technical practical",
+  "images/classroom-1.jpg": "Learners at work in a classroom",
+  "images/classroom-2.jpg": "Learners reading during a lesson",
+  "images/uniform-blazers.jpg": "Learners in navy school blazers with the gold badge",
+  "images/majorettes-parade.jpg": "School majorettes marching with flags",
+  "images/majorettes-field.jpg": "School majorette squad on a field",
+  "images/learners-visitor.jpg": "Learners with a visitor in the school hall",
+  "images/class-of-26.jpg": "Matric learners in Class of 26 jackets",
+  "images/medal-winners.jpg": "Learners wearing medals",
+  "images/radio-interview.jpg": "A learner interviewed on community radio",
+  "images/learner-smile.jpg": "A smiling learner in school uniform"
+};
+
