@@ -174,3 +174,62 @@ th{font-size:13px;color:var(--g5);font-weight:650}
 .foot-links a:hover{text-decoration:underline}
 .foot-base{font-size:13px;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--g2)}
 .bag-count[hidden]{display:none}
+
+/* Forms */
+.small{font-size:14px}
+.field{display:grid;gap:6px;margin-top:14px}
+.field span{font-size:14px;font-weight:600}
+.field input,.filters input,.filters select,.or-actions input{min-height:48px;padding:0 14px;border:1px solid var(--g3);border-radius:12px;background:var(--w);width:100%}
+.field input:focus,.filters input:focus,.filters select:focus{outline:2px solid var(--k);outline-offset:1px;border-color:var(--k)}
+.field.inline{max-width:180px}
+.two{display:grid;grid-template-columns:1fr 140px;gap:12px}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:550}
+.check input{width:20px;height:20px;accent-color:var(--k)}
+.choice{display:grid;gap:10px;margin-top:12px}
+.choice label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--g3);border-radius:var(--r);cursor:pointer}
+.choice label:has(input:checked){border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.choice input{margin-top:4px;accent-color:var(--k)}
+.choice small{display:block;color:var(--g5);font-size:14px}
+code{font-size:.9em;background:var(--g1);padding:1px 6px;border-radius:6px;word-break:break-all}
+
+/* Checkout and order */
+.checkout{display:grid;gap:32px;margin-top:20px}
+@media (min-width:900px){.checkout{grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}.co-side{position:sticky;top:88px}}
+.co-side{padding:22px;border:1px solid var(--g2);border-radius:var(--r-lg)}
+.co-side .btn{margin-top:8px}
+.co-side .small{margin-top:12px}
+.mini{margin-top:14px;display:grid;gap:8px}
+.mini li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.mini .grand{font-weight:750;padding-top:10px;border-top:1px solid var(--g2)}
+.order-card{padding:24px;border:1px solid var(--g2);border-radius:var(--r-lg);margin-bottom:24px}
+.h1.ok,.pill.ok{color:var(--ok)}
+.lookup{max-width:420px;display:grid}
+.lookup .btn{margin-top:6px;justify-self:start}
+.notice + .lookup,.order-card + .lookup{margin-top:32px}
+[data-order] > .notice{margin:0 0 20px}
+
+/* Admin */
+.adm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--g1);font-size:13px;font-weight:650;color:var(--g6)}
+.pill.ok{background:#F0FDF4}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
+@media (min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:16px;border:1px solid var(--g2);border-radius:var(--r);display:grid;gap:4px}
+.stats strong{font-size:22px;letter-spacing:-.02em}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--g2);margin:24px 0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;font-weight:600;color:var(--g5);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--k);border-color:var(--accent)}
+.filters{display:grid;gap:10px;margin-bottom:16px}
+@media (min-width:720px){.filters{grid-template-columns:220px 1fr}}
+.orders{display:grid;gap:12px}
+.order-row,.prod-row{padding:16px;border:1px solid var(--g2);border-radius:var(--r);display:grid;gap:6px}
+.or-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.or-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.or-actions input{flex:1 1 200px;width:auto}
+.or-actions .btn{min-height:44px}
+.prod-row{grid-template-columns:1fr;align-items:center}
+@media (min-width:720px){.prod-row{grid-template-columns:1fr 180px auto auto}.prod-row .note{grid-column:1/-1}}
+.prod-row .field,.prod-row .check{margin-top:0}
+.settings{padding:20px;border:1px solid var(--g2);border-radius:var(--r-lg);margin-bottom:16px;display:grid;justify-items:start}
+.settings .btn{margin-top:12px}
+.steps{padding-left:20px;display:grid;gap:6px;margin:10px 0 4px;color:var(--g6)}

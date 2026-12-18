@@ -35,10 +35,12 @@ BAG_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
             'stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>')
 
 
-def page(slug, title, body, desc="T-shirts printed with heritage. Shipped from Limpopo.", script=True):
+def page(slug, title, body, desc="T-shirts printed with heritage. Shipped from Limpopo.", script=True, js_file="store.js", robots=""):
     name = html.escape(STORE["name"])
     full = f"{html.escape(title)} | {name}" if title else f"{name}: {html.escape(STORE['tagline'])}"
-    js = '<script src="/js/store.js" defer></script>' if script else ""
+    js = f'<script src="/js/{js_file}" defer></script>' if script else ""
+    if robots:
+        js += f'\n<meta name="robots" content="{robots}">'
     return f"""<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -153,6 +155,25 @@ PAGES["bag.html"] = page("bag", "Your bag", """
   <div data-bag></div>
 </div>
 """)
+
+PAGES["checkout.html"] = page("checkout", "Checkout", """
+<div class="wrap section">
+  <h1 class="h1">Checkout</h1>
+  <div data-checkout><p class="muted" style="margin-top:16px">Loading&hellip;</p></div>
+</div>
+""", robots="noindex")
+
+PAGES["order.html"] = page("order", "Your order", """
+<div class="wrap section narrow">
+  <div data-order><p class="muted">Loading&hellip;</p></div>
+</div>
+""", robots="noindex")
+
+PAGES["admin.html"] = page("admin", "Shop admin", """
+<div class="wrap section">
+  <div data-admin><noscript>The admin needs JavaScript.</noscript></div>
+</div>
+""", js_file="admin.js", robots="noindex, nofollow")
 
 PAGES["help.html"] = page("help", "Sizes and delivery", f"""
 <article class="wrap section prose">
