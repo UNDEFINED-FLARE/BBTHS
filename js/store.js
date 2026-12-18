@@ -12,28 +12,28 @@
   const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
   const PRODUCTS = [
     {
-      id: 'heritage-circle-black', name: 'Heritage Circle Tee', colour: 'Black', price: 250,
+      id: 'heritage-circle-black', name: 'Heritage Circle Tee', colour: 'Black', price: 300,
       variant: 'Circle print with quote',
       images: ['circle-black-back', 'circle-black-front', 'circle-black-detail'],
       desc: 'White print on black cotton. The logo mark on the chest; on the back, the woman carrying her ideas to market inside a patterned circle, with the quote underneath.',
       print: 'Small chest print, large back print',
     },
     {
-      id: 'heritage-circle-white', name: 'Heritage Circle Tee', colour: 'White', price: 250,
+      id: 'heritage-circle-white', name: 'Heritage Circle Tee', colour: 'White', price: 300,
       variant: 'Circle print with quote',
       images: ['circle-white-back', 'circle-white-front'],
       desc: 'Black print on white cotton. The mark on the chest; the full circle print and quote on the back.',
       print: 'Small chest print, large back print',
     },
     {
-      id: 'heritage-circle-white-plain', name: 'Heritage Circle Tee', colour: 'White', price: 250,
+      id: 'heritage-circle-white-plain', name: 'Heritage Circle Tee', colour: 'White', price: 300,
       variant: 'Circle print, no quote',
       images: ['circle-white-plain-back', 'circle-white-plain-front'],
       desc: 'The same circle print on white, without the words. For when the drawing says enough.',
       print: 'Small chest print, large back print',
     },
     {
-      id: 'heritage-line-black', name: 'Heritage Line Tee', colour: 'Black', price: 250,
+      id: 'heritage-line-black', name: 'Heritage Line Tee', colour: 'Black', price: 300,
       variant: 'Line drawing with quote',
       images: ['line-black-front'],
       desc: 'The figure drawn in fine white line straight onto black cotton, no circle, with the quote below.',
@@ -126,6 +126,7 @@
           <p class="note" data-note role="status"></p>
           <ul class="specs">
             <li><span>Print</span><span>${esc(p.print)}</span></li>
+            <li><span>Made</span><span>Printed on demand after you order</span></li>
             <li><span>Fit</span><span>Regular, unisex</span></li>
             <li><span>Delivery</span><span><a href="/help.html#delivery">South Africa</a></span></li>
             <li><span>Returns</span><span><a href="/returns.html">7 days</a></span></li>

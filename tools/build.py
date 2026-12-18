@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE = {
     "name": "Ama",
     "tagline": "Heritage, worn.",
-    "owner": "",        # your full legal name (or business name)
+    "owner": "Karabo Kekana",        # your full legal name (or business name)
     "email": "",        # a contact address you check daily
-    "phone": "",        # a number buyers can call or WhatsApp
+    "phone": "060 892 1150",        # a number buyers can call or WhatsApp
     "address": "",      # a physical address (ECTA section 43 requires one)
     "city": "Thohoyandou, Limpopo",
 }
@@ -136,7 +136,7 @@ PAGES["index.html"] = page("home", "", """
 
 <section class="wrap section facts" aria-label="Shop facts">
   <div><h3 class="h3">Sizes S to XXL</h3><p class="muted">Regular unisex fit. <a href="/help.html#sizes">Size guide</a></p></div>
-  <div><h3 class="h3">Delivery in South Africa</h3><p class="muted">Courier or collection. <a href="/help.html#delivery">How it works</a></p></div>
+  <div><h3 class="h3">Printed for you</h3><p class="muted">Made to order, dispatched in 5 working days. <a href="/help.html#delivery">How it works</a></p></div>
   <div><h3 class="h3">Returns</h3><p class="muted">7 days to change your mind. <a href="/returns.html">Returns policy</a></p></div>
 </section>
 """)
@@ -177,7 +177,7 @@ PAGES["help.html"] = page("help", "Sizes and delivery", f"""
   <h2 class="h2" id="delivery">Delivery</h2>
   <ul>
     <li>We deliver anywhere in South Africa by courier. The delivery cost is shown before you pay.</li>
-    <li>Orders are dispatched within 3 working days of payment. Courier delivery usually takes 2 to 5 working days after that.</li>
+    <li>Every shirt is printed for you after you order. Orders are dispatched within 5 working days of payment. Courier delivery usually takes 2 to 5 working days after that.</li>
     <li>You can also collect in {html.escape(STORE['city'])} at no charge. We will contact you to arrange a time.</li>
     <li>If we cannot deliver your order within 30 days, you may cancel it and we will refund you in full.</li>
   </ul>
@@ -193,7 +193,7 @@ PAGES["returns.html"] = page("returns", "Returns and refunds", """
   <h2 class="h2">Changed your mind</h2>
   <p>You may cancel an online purchase within 7 days of receiving it, for any reason, as the Electronic Communications and Transactions Act allows. Return the shirt unworn, unwashed and with its tags. We refund the price within 30 days of receiving it back. You pay the cost of returning it.</p>
   <h2 class="h2">Wrong size</h2>
-  <p>Within 7 days of delivery we will swap an unworn shirt for another size, if we have it in stock. You pay the return postage; we pay to send the new size.</p>
+  <p>Within 7 days of delivery we will swap an unworn shirt for another size; we print the new one for you. You pay the return postage; we pay to send the new size.</p>
   <h2 class="h2">Faulty or wrong item</h2>
   <p>If a shirt is faulty or not what you ordered, tell us within 6 months of delivery. We will repair, replace or refund it, whichever you choose, as the Consumer Protection Act provides, and we pay the postage both ways.</p>
   <h2 class="h2">How refunds are paid</h2>
@@ -210,11 +210,11 @@ PAGES["terms.html"] = page("terms", "Terms of sale", f"""
   <h2 class="h2">Who you are buying from</h2>
   <p>This shop is run by {val('owner')}, {val('address')}. Contact: {val('email')}, {val('phone')}. These details are also on the <a href="/contact.html">contact page</a>.</p>
   <h2 class="h2">What we sell</h2>
-  <p>Printed cotton T-shirts from our own designs, sold to customers in South Africa. Photos show the actual designs; colours on screen can differ slightly from the fabric.</p>
+  <p>Printed cotton T-shirts from our own designs, printed on demand after you order and sold to customers in South Africa. Photos show the actual designs; colours on screen can differ slightly from the fabric.</p>
   <h2 class="h2">Prices</h2>
   <p>Prices are in South African rand. The total you pay, including delivery, is shown before you pay. We are not registered for VAT and do not charge it. If a price on the site is clearly wrong, we will tell you before dispatch and you may cancel for a full refund.</p>
   <h2 class="h2">Your order</h2>
-  <p>An order is accepted once payment succeeds and we send you a confirmation. If an item turns out to be out of stock, we will offer another size or a full refund.</p>
+  <p>An order is accepted once payment succeeds and we send you a confirmation. Every shirt is printed on demand after you order, so sizes do not run out. If we cannot print your order, we refund you in full.</p>
   <h2 class="h2">Delivery, returns and refunds</h2>
   <p>See <a href="/help.html#delivery">Sizes and delivery</a> and <a href="/returns.html">Returns and refunds</a>. Nothing in these terms limits your rights under the Consumer Protection Act or the Electronic Communications and Transactions Act.</p>
   <h2 class="h2">Payment security</h2>
