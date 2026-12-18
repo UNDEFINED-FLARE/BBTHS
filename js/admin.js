@@ -43,6 +43,35 @@
     save({ access: d.access_token, refresh: d.refresh_token, exp: Date.now() + (d.expires_in - 60) * 1000, email: d.user && d.user.email });
   }
 
+  // Google sign-in: Supabase sends the person to Google and back to this page
+  // with the session in the part of the address after "#".
+  function google() {
+    const back = location.origin + location.pathname;
+    location.href = `${DB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(back)}`;
+  }
+  function fromAddress() {
+    if (!location.hash || location.hash.length < 2) return '';
+    const h = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (h.get('error')) return (h.get('error_description') || 'Google sign-in did not finish').replace(/\+/g, ' ');
+    const access = h.get('access_token');
+    if (!access) return '';
+    let email = '';
+    try { email = JSON.parse(atob(access.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch {}
+    save({ access, refresh: h.get('refresh_token'), exp: Date.now() + ((+h.get('expires_in') || 3600) - 60) * 1000, email });
+    return '';
+  }
+  async function signOut() {
+    const s = session;
+    save(null);
+    if (s) {
+      try {
+        await fetch(`${DB_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: DB_KEY, Authorization: `Bearer ${s.access}` } });
+      } catch { /* signed out on this device either way */ }
+    }
+    signIn();
+  }
+
   async function rpc(name, args = {}) {
     if (!session) throw new Error('Signed out');
     if (Date.now() > session.exp) {
@@ -64,12 +93,17 @@
     host.innerHTML = `
       <form class="lookup" data-signin novalidate>
         <h1 class="h1">Shop admin</h1>
-        <p class="muted" style="margin:8px 0 8px">Sign in with your UniMarkets account.</p>
+        <p class="muted" style="margin:8px 0 16px">Sign in with your UniMarkets account.</p>
+        <button class="btn ghost google" type="button" data-google>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+          Continue with Google</button>
+        <p class="or"><span>or use your password</span></p>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
         <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
         <p class="note err" role="alert">${esc(msg)}</p>
         <button class="btn" type="submit">Sign in</button>
       </form>`;
+    $('[data-google]', host).addEventListener('click', google);
     $('form', host).addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(e.target));
@@ -191,7 +225,7 @@
   host.addEventListener('click', async (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.hasAttribute('data-out')) { save(null); render(); return; }
+    if (t.hasAttribute('data-out')) { signOut(); return; }
     if (t.dataset.tab) { tab = t.dataset.tab; render(); return; }
     if (t.hasAttribute('data-show-problems')) { tab = 'orders'; filter = 'problem'; render(); return; }
     if (t.dataset.step) {
@@ -261,5 +295,14 @@
     } catch (x) { note.className = 'note err'; note.textContent = x.message; }
   });
 
-  document.addEventListener('DOMContentLoaded', render);
+  document.addEventListener('DOMContentLoaded', async () => {
+    const problem = fromAddress();
+    if (problem) { save(null); return signIn(problem); }
+    if (session) {
+      try {
+        if (!(await rpc('ama_is_admin'))) { save(null); return signIn('This Google account is not an Ama admin. Use the account that is on the admin list.'); }
+      } catch (x) { if (!session) return signIn(x.message); }
+    }
+    render();
+  });
 })();

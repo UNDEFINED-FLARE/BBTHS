@@ -233,3 +233,6 @@ code{font-size:.9em;background:var(--g1);padding:1px 6px;border-radius:6px;word-
 .settings{padding:20px;border:1px solid var(--g2);border-radius:var(--r-lg);margin-bottom:16px;display:grid;justify-items:start}
 .settings .btn{margin-top:12px}
 .steps{padding-left:20px;display:grid;gap:6px;margin:10px 0 4px;color:var(--g6)}
+.btn.google{gap:10px;justify-self:stretch}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 2px;color:var(--g5);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--g2)}
