@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ---- Store details: fill these in before applying for a payment account ----
 STORE = {
-    "name": "unimarkets23",
+    "name": "Ama",
     "tagline": "Heritage, worn.",
     "owner": "",        # your full legal name (or business name)
     "email": "",        # a contact address you check daily
